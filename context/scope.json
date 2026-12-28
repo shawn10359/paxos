@@ -1,0 +1,46 @@
+{
+  "analysis_id": "b8ab8531-a510-4bee-800f-0c81e8b9fc4c",
+  "codebases": [
+    {
+      "branch": "nick/fixes-sherlock",
+      "commit_sha": "350d586162af433571a0089d86f6a635c8a6b8b1",
+      "directory": "paxoslabs__transit-terminal-contracts",
+      "id": "9bfa661d-d427-4947-b9fe-b679bdc6c6a9",
+      "in_scope_files": [
+        "src/AddressFreezeList.sol",
+        "src/conductor/Conductor.sol",
+        "src/conductor/DelayedSettlementSwapConductor.sol",
+        "src/conductor/HubWarehouseConductor.sol",
+        "src/conductor/RequestConductor.sol",
+        "src/conductor/SpotSwapConductor.sol",
+        "src/conductor/SwapConductor.sol",
+        "src/conductor/UserConductor.sol",
+        "src/depot/Depot.sol",
+        "src/helpers/Roles.sol",
+        "src/helpers/TransitAddressLib.sol",
+        "src/helpers/Typehashes.sol",
+        "src/interfaces/IAddressFreezeList.sol",
+        "src/interfaces/IConductor.sol",
+        "src/interfaces/IDelayedSettlementSwapConductor.sol",
+        "src/interfaces/IDepot.sol",
+        "src/interfaces/IHubWarehouseConductor.sol",
+        "src/interfaces/IMessagingAdapter.sol",
+        "src/interfaces/IMessagingReceiver.sol",
+        "src/interfaces/IRequestConductor.sol",
+        "src/interfaces/ISpotSwapConductor.sol",
+        "src/interfaces/ISwapConductor.sol",
+        "src/interfaces/ITurnstile.sol",
+        "src/interfaces/IUserConductor.sol",
+        "src/messaging/CCIPMessagingAdapter.sol",
+        "src/messaging/MessagingAdapter.sol",
+        "src/turnstile/Turnstile.sol",
+        "script/Deploy.s.sol",
+        "script/FinalizeHub.s.sol",
+        "script/base/TransitDeployLib.sol"
+      ],
+      "repo_name": "paxoslabs/transit-terminal-contracts"
+    }
+  ],
+  "mode": "pinned",
+  "version": 2
+}

@@ -1,0 +1,1561 @@
+[
+  {
+    "id": "scope-manifest",
+    "path": "context/scope.json",
+    "dimensions": [
+      "scope"
+    ],
+    "description": "Pinned repository manifest and selected file list.",
+    "written_for_engagement": true,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/scope.json",
+        "location": "codebases[0]"
+      }
+    ]
+  },
+  {
+    "id": "judging-guidelines",
+    "path": "context/judging-guidelines.md",
+    "dimensions": [
+      "tf",
+      "scope",
+      "known",
+      "severity"
+    ],
+    "description": "Selected Sherlock judging guidelines, duplication rules and Audit Engine mechanics.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/judging-guidelines.md",
+        "location": "Sections 1–6"
+      }
+    ]
+  },
+  {
+    "id": "severity-set",
+    "path": "context/severity-set.json",
+    "dimensions": [
+      "severity"
+    ],
+    "description": "Ordered engagement severity definitions with their identifiers.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/severity-set.json",
+        "location": "Array elements 0–4"
+      }
+    ]
+  },
+  {
+    "id": "severity-reference",
+    "path": "context/severities.md",
+    "dimensions": [
+      "severity"
+    ],
+    "description": "Supplied severity reference with abbreviations and weights.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/severities.md",
+        "location": "Critical through Info"
+      }
+    ]
+  },
+  {
+    "id": "finding-fields",
+    "path": "context/finding-report-standard.md",
+    "dimensions": [],
+    "description": "Platform guidance and examples for each finding field.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/finding-report-standard.md",
+        "location": "Rules for all fields; Field guidance"
+      }
+    ]
+  },
+  {
+    "id": "repository-scope-rule",
+    "path": "context/scope-rules/paxoslabs__transit-terminal-contracts.md",
+    "dimensions": [
+      "scope"
+    ],
+    "description": "Sherlock file-list scope rule for paxoslabs/transit-terminal-contracts.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/scope-rules/paxoslabs__transit-terminal-contracts.md",
+        "location": "Scope of a file list (complete document)"
+      }
+    ]
+  },
+  {
+    "id": "engagement-statements",
+    "path": "context/statements.json",
+    "dimensions": [
+      "tf",
+      "scope",
+      "known"
+    ],
+    "description": "Supplied statement records, quotes, source lines and per-dimension metadata.",
+    "written_for_engagement": true,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/statements.json",
+        "location": "files[]; S1–S308"
+      }
+    ]
+  },
+  {
+    "id": "protocol-documentation",
+    "path": "context/AUDIT_ENGINE_FINAL_PAXOS.md",
+    "dimensions": [
+      "tf",
+      "scope",
+      "known",
+      "severity"
+    ],
+    "description": "Transit Audit Engine protocol documentation for the pinned revision.",
+    "written_for_engagement": true,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/AUDIT_ENGINE_FINAL_PAXOS.md",
+        "location": "Sections 1–7; scope §1.5; environment §3; roles/configuration §4; audits §5; behavior/known issues §6; setup §7"
+      }
+    ]
+  },
+  {
+    "id": "paxos-collaborative-report",
+    "path": "context/2026.12.27 - Final - Paxos Labs Collaborative Audit Report 1798378657.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Sherlock collaborative audit report for the December 9–15, 2026 review at f2994306200f7fde2fbc9462a7349e849d057eea.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/2026.12.27 - Final - Paxos Labs Collaborative Audit Report 1798378657.pdf",
+        "location": "Pages 1–35; M-1–M-2 and L-1–L-13 on pages 5–34"
+      },
+      {
+        "path": "context/2026.12.27 - Final - Paxos Labs Collaborative Audit Report 1798378657.md",
+        "location": "Complete supplied parser conversion; issue headings and status labels"
+      }
+    ]
+  },
+  {
+    "id": "repo-b3b45a2456fd",
+    "path": "paxoslabs__transit-terminal-contracts/script/base/TransitDeployLib.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Deployment library source and configuration validation comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/script/base/TransitDeployLib.sol",
+        "location": "Lines 422"
+      }
+    ]
+  },
+  {
+    "id": "repo-46079bcdc895",
+    "path": "paxoslabs__transit-terminal-contracts/src/conductor/Conductor.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Conductor base source and sender/facilitation comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/conductor/Conductor.sol",
+        "location": "Lines 36–37"
+      }
+    ]
+  },
+  {
+    "id": "repo-c7b33abaca74",
+    "path": "paxoslabs__transit-terminal-contracts/src/conductor/DelayedSettlementSwapConductor.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Delayed-settlement conductor source and escrow-processing comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/conductor/DelayedSettlementSwapConductor.sol",
+        "location": "Lines 130, 389–390"
+      }
+    ]
+  },
+  {
+    "id": "repo-e1fe5c4e9933",
+    "path": "paxoslabs__transit-terminal-contracts/src/conductor/HubWarehouseConductor.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Warehouse conductor source and frozen-deposit comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/conductor/HubWarehouseConductor.sol",
+        "location": "Lines 70–72"
+      }
+    ]
+  },
+  {
+    "id": "repo-f1c670f2c7a8",
+    "path": "paxoslabs__transit-terminal-contracts/src/conductor/RequestConductor.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Request-conductor source and epoch/facilitation NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/conductor/RequestConductor.sol",
+        "location": "Lines 9–17, 69–70"
+      }
+    ]
+  },
+  {
+    "id": "repo-333e9cad0f0c",
+    "path": "paxoslabs__transit-terminal-contracts/src/depot/Depot.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Depot ledger source and transfer validation comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/depot/Depot.sol",
+        "location": "Lines 95–98, 239–240"
+      }
+    ]
+  },
+  {
+    "id": "repo-526b4ceddb54",
+    "path": "paxoslabs__transit-terminal-contracts/src/helpers/TransitAddressLib.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Transit address encoding source and NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/helpers/TransitAddressLib.sol",
+        "location": "Lines 4–12"
+      }
+    ]
+  },
+  {
+    "id": "repo-a9ac6d29b3eb",
+    "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IConductor.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Conductor interface and trusted-sender NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IConductor.sol",
+        "location": "Lines 16–17"
+      }
+    ]
+  },
+  {
+    "id": "repo-d4a4dfd41266",
+    "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IDepot.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Depot interface and transfer/mint NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IDepot.sol",
+        "location": "Lines 154–159, 170–174"
+      }
+    ]
+  },
+  {
+    "id": "repo-2d6644b1dd68",
+    "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IHubWarehouseConductor.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Warehouse interface and deposit/withdrawal routing NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IHubWarehouseConductor.sol",
+        "location": "Lines 38–50, 62–68"
+      }
+    ]
+  },
+  {
+    "id": "repo-bcf453d07906",
+    "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IMessagingAdapter.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Messaging adapter interface and message permission NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IMessagingAdapter.sol",
+        "location": "Lines 97"
+      }
+    ]
+  },
+  {
+    "id": "repo-3da33a93fe8d",
+    "path": "paxoslabs__transit-terminal-contracts/src/interfaces/ITurnstile.sol",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "Turnstile interface and generic-route restriction NatSpec.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/interfaces/ITurnstile.sol",
+        "location": "Lines 236–237, 245–246, 326–332"
+      }
+    ]
+  },
+  {
+    "id": "repo-1e3d2ec19fab",
+    "path": "paxoslabs__transit-terminal-contracts/src/messaging/CCIPMessagingAdapter.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "CCIP adapter source and accepted-finality comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/messaging/CCIPMessagingAdapter.sol",
+        "location": "Lines 20–21, 43–44"
+      }
+    ]
+  },
+  {
+    "id": "repo-a6b75ce10e67",
+    "path": "paxoslabs__transit-terminal-contracts/src/messaging/MessagingAdapter.sol",
+    "dimensions": [
+      "tf"
+    ],
+    "description": "Messaging adapter source and bridge fee recovery comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/messaging/MessagingAdapter.sol",
+        "location": "Lines 33–35"
+      }
+    ]
+  },
+  {
+    "id": "repo-33c5d5ec173d",
+    "path": "paxoslabs__transit-terminal-contracts/src/turnstile/Turnstile.sol",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "Turnstile source and action, bridge and allowance comments.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/src/turnstile/Turnstile.sol",
+        "location": "Lines 21–31, 52–55, 277–279, 320–326, 541, 556–557, 580–582"
+      }
+    ]
+  },
+  {
+    "id": "repo-540386524e4d",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/OVERVIEW.md",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "Predicate v2 technical overview and documented implementation issues.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/OVERVIEW.md",
+        "location": "Lines 20, 215, 216, 276, 277, 280, 282, 288, 292, 314, 363, 366, 367, 368, 369, 370, 371, 375, 377, 381, 383, 411"
+      }
+    ]
+  },
+  {
+    "id": "repo-5071ddf902ec",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/PLAN.md",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "Predicate v2 deployment plan, completion records and pending tasks.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/PLAN.md",
+        "location": "Lines 17, 60–63, 64, 65, 66, 67, 69, 87–90, 116–117, 161, 172, 209, 289, 294"
+      }
+    ]
+  },
+  {
+    "id": "repo-9f9ec43f11bf",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "New Alchemy OpenZeppelin audit report dated March 2017.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+        "location": "Lines 39, 74, 79, 93, 97, 102, 108, 114, 124, 134, 156, 174, 179, 185, 200, 206, 223, 249, 255, 272–273, 275–276, 281–282, 291"
+      }
+    ]
+  },
+  {
+    "id": "repo-18ff6b83ce5b",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2017-03.md",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "New Alchemy OpenZeppelin audit report dated March 2017.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2017-03.md",
+        "location": "Lines 39, 74, 79, 93, 97, 102, 108, 114, 124, 156, 179, 200, 206, 223, 255, 272–273, 275–276, 281–282, 291"
+      }
+    ]
+  },
+  {
+    "id": "repo-1b56d8fb7d9e",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/src/examples/README.md",
+    "dimensions": [
+      "tf",
+      "known"
+    ],
+    "description": "Predicate integration examples, diagrams and pattern documentation.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/src/examples/README.md",
+        "location": "Lines 47, 51, 53, 55, 58, 59, 60, 61, 64, 65, 67, 92, 96, 98"
+      }
+    ]
+  },
+  {
+    "id": "repo-379a250fffb1",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "New Alchemy OpenZeppelin audit report dated March 2017.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+        "location": "Complete report; Critical Issues; Moderate to Minor Issues; Line by Line Comments"
+      }
+    ]
+  },
+  {
+    "id": "repo-d4835fe634c5",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2017-03.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "New Alchemy OpenZeppelin audit report dated March 2017.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2017-03.md",
+        "location": "Complete report; Critical Issues; Moderate to Minor Issues; Line by Line Comments"
+      }
+    ]
+  },
+  {
+    "id": "repository-readme",
+    "path": "paxoslabs__transit-terminal-contracts/README.md",
+    "dimensions": [],
+    "description": "Repository Foundry usage and deployment documentation.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/README.md",
+        "location": "Foundry; Usage; Deploy"
+      }
+    ]
+  },
+  {
+    "id": "report-8b89d1c7809e",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2018-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin v2.0 security audit, Level K (October 2018).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2018-10.md",
+        "location": "Page 1 through Page 34"
+      }
+    ]
+  },
+  {
+    "id": "report-a9097aef3f7f",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Checkpoints library audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.md",
+        "location": "Page 1 through Page 9"
+      }
+    ]
+  },
+  {
+    "id": "report-2cdbef360b7a",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin ERC4626 tokenized vault audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.md",
+        "location": "Page 1 through Page 14"
+      }
+    ]
+  },
+  {
+    "id": "report-be11eb292d34",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 4.9 release audit (May 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.md",
+        "location": "Page 1 through Page 25"
+      }
+    ]
+  },
+  {
+    "id": "report-4c01aae78b28",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 5.0 release audit (October 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.md",
+        "location": "Page 1 through Page 80"
+      }
+    ]
+  },
+  {
+    "id": "report-31c78b5e2bf7",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.1 release audit (October 2024).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.pdf",
+        "location": "PDF pages 1–38"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.md",
+        "location": "Page 1 through Page 38"
+      }
+    ]
+  },
+  {
+    "id": "report-cdf7c12d1c5a",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2024-12-v5.2.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.2 release audit (December 2024).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2024-12-v5.2.pdf",
+        "location": "PDF pages 1–22"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2024-12-v5.2.md",
+        "location": "Page 1 through Page 22"
+      }
+    ]
+  },
+  {
+    "id": "report-8addd6fd34c1",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-04-v5.3.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.3 release audit (April 2025).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-04-v5.3.pdf",
+        "location": "PDF pages 1–12"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-04-v5.3.md",
+        "location": "Page 1 through Page 12"
+      }
+    ]
+  },
+  {
+    "id": "report-3b47285c0912",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-07-v5.4.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.4 release audit (July 2025).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-07-v5.4.pdf",
+        "location": "PDF pages 1–27"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-07-v5.4.md",
+        "location": "Page 1 through Page 27"
+      }
+    ]
+  },
+  {
+    "id": "report-968e50918200",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-10-v5.5.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.5 diff audit (October 2025).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-10-v5.5.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-10-v5.5.md",
+        "location": "Page 1 through Page 9"
+      }
+    ]
+  },
+  {
+    "id": "report-a439e5e200fd",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-11-RLP.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin OIF Broadcaster audit (November 2025).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-11-RLP.pdf",
+        "location": "PDF pages 1–19"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2025-11-RLP.md",
+        "location": "Page 1 through Page 19"
+      }
+    ]
+  },
+  {
+    "id": "report-96cbbc43b727",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2026-02-v5.6.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.6 audit (February 2026).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2026-02-v5.6.pdf",
+        "location": "PDF pages 1–28"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/audits/2026-02-v5.6.md",
+        "location": "Page 1 through Page 28"
+      }
+    ]
+  },
+  {
+    "id": "report-192911b737eb",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2021-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin Governor formal-verification report (October–November 2021).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2021-10.md",
+        "location": "Page 1 through Page 11"
+      }
+    ]
+  },
+  {
+    "id": "report-f8c4d6fde474",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2022-03.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin contracts formal-verification report (March–April 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2022-03.md",
+        "location": "Page 1 through Page 35"
+      }
+    ]
+  },
+  {
+    "id": "report-9973bc9b1553",
+    "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2022-05.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin formal-verification report (May–June 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/openzeppelin-contracts/fv/reports/2022-05.md",
+        "location": "Page 1 through Page 13"
+      }
+    ]
+  },
+  {
+    "id": "report-74364f1717e0",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2018-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin v2.0 security audit, Level K (October 2018).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2018-10.md",
+        "location": "Page 1 through Page 34"
+      }
+    ]
+  },
+  {
+    "id": "report-0cba47700f37",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Checkpoints library audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.md",
+        "location": "Page 1 through Page 9"
+      }
+    ]
+  },
+  {
+    "id": "report-5beba8a0cd12",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin ERC4626 tokenized vault audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.md",
+        "location": "Page 1 through Page 14"
+      }
+    ]
+  },
+  {
+    "id": "report-58f24e36cfae",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 4.9 release audit (May 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.md",
+        "location": "Page 1 through Page 25"
+      }
+    ]
+  },
+  {
+    "id": "report-d0e2ef0e5e85",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 5.0 release audit (October 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.md",
+        "location": "Page 1 through Page 80"
+      }
+    ]
+  },
+  {
+    "id": "report-2a2de01da3fb",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.1 release audit (October 2024).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.pdf",
+        "location": "PDF pages 1–38"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.md",
+        "location": "Page 1 through Page 38"
+      }
+    ]
+  },
+  {
+    "id": "report-5f2a405526ed",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2021-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin Governor formal-verification report (October–November 2021).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2021-10.md",
+        "location": "Page 1 through Page 11"
+      }
+    ]
+  },
+  {
+    "id": "report-9c1b488f8a8d",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2022-03.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin contracts formal-verification report (March–April 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2022-03.md",
+        "location": "Page 1 through Page 35"
+      }
+    ]
+  },
+  {
+    "id": "report-21a95994a407",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2022-05.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin formal-verification report (May–June 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/certora/reports/2022-05.md",
+        "location": "Page 1 through Page 13"
+      }
+    ]
+  },
+  {
+    "id": "report-1d1bd081870b",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2018-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin v2.0 security audit, Level K (October 2018).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2018-10.md",
+        "location": "Page 1 through Page 34"
+      }
+    ]
+  },
+  {
+    "id": "report-c245dd9dd551",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-Checkpoints.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Checkpoints library audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-Checkpoints.md",
+        "location": "Page 1 through Page 9"
+      }
+    ]
+  },
+  {
+    "id": "report-199c3d524843",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-ERC4626.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin ERC4626 tokenized vault audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-ERC4626.md",
+        "location": "Page 1 through Page 14"
+      }
+    ]
+  },
+  {
+    "id": "report-bc5632295c2d",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-05-v4.9.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 4.9 release audit (May 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-05-v4.9.md",
+        "location": "Page 1 through Page 25"
+      }
+    ]
+  },
+  {
+    "id": "report-35b3bf53ab33",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-10-v5.0.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 5.0 release audit (October 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-10-v5.0.md",
+        "location": "Page 1 through Page 80"
+      }
+    ]
+  },
+  {
+    "id": "report-472a10e47728",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2021-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin Governor formal-verification report (October–November 2021).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2021-10.md",
+        "location": "Page 1 through Page 11"
+      }
+    ]
+  },
+  {
+    "id": "report-e768222df5cb",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2022-03.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin contracts formal-verification report (March–April 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2022-03.md",
+        "location": "Page 1 through Page 35"
+      }
+    ]
+  },
+  {
+    "id": "report-2ee5e14df7c8",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2022-05.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin formal-verification report (May–June 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/certora/reports/2022-05.md",
+        "location": "Page 1 through Page 13"
+      }
+    ]
+  },
+  {
+    "id": "report-c4fd46104de4",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2018-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin v2.0 security audit, Level K (October 2018).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2018-10.md",
+        "location": "Page 1 through Page 34"
+      }
+    ]
+  },
+  {
+    "id": "report-9e4196937718",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Checkpoints library audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.md",
+        "location": "Page 1 through Page 9"
+      }
+    ]
+  },
+  {
+    "id": "report-2c65272782de",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin ERC4626 tokenized vault audit (November 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-ERC4626.md",
+        "location": "Page 1 through Page 14"
+      }
+    ]
+  },
+  {
+    "id": "report-2483e21ff770",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 4.9 release audit (May 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-05-v4.9.md",
+        "location": "Page 1 through Page 25"
+      }
+    ]
+  },
+  {
+    "id": "report-a633a90c711c",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts 5.0 release audit (October 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-10-v5.0.md",
+        "location": "Page 1 through Page 80"
+      }
+    ]
+  },
+  {
+    "id": "report-f0f7b9eccd8d",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2021-10.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin Governor formal-verification report (October–November 2021).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2021-10.md",
+        "location": "Page 1 through Page 11"
+      }
+    ]
+  },
+  {
+    "id": "report-ab3da50ba8a7",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2022-03.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin contracts formal-verification report (March–April 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2022-03.md",
+        "location": "Page 1 through Page 35"
+      }
+    ]
+  },
+  {
+    "id": "report-50bf8cffba96",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2022-05.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Certora OpenZeppelin formal-verification report (May–June 2022).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/certora/reports/2022-05.md",
+        "location": "Page 1 through Page 13"
+      }
+    ]
+  },
+  {
+    "id": "report-e6bc7ee439e0",
+    "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/solmate/audits/v6-Fixed-Point-Solutions.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Fixed Point Solutions Solmate v6 assessment (December 2021).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/solmate/audits/v6-Fixed-Point-Solutions.pdf",
+        "location": "PDF pages 1–10"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/solmate/audits/v6-Fixed-Point-Solutions.md",
+        "location": "Page 1 through Page 10"
+      }
+    ]
+  },
+  {
+    "id": "report-59bd43cabf60",
+    "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/ackee-blockchain-solady-report.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Ackee Blockchain Solady Tokens & Utils Selection audit (May 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/ackee-blockchain-solady-report.pdf",
+        "location": "PDF pages 1–47"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/solady/audits/ackee-blockchain-solady-report.md",
+        "location": "Page 1 through Page 47"
+      }
+    ]
+  },
+  {
+    "id": "report-675f7a550f1b",
+    "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/cantina-solady-report.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Cantina Solady public-goods security review (September 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/cantina-solady-report.pdf",
+        "location": "PDF pages 1–37"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/solady/audits/cantina-solady-report.md",
+        "location": "Page 1 through Page 37"
+      }
+    ]
+  },
+  {
+    "id": "report-d11c41e5235f",
+    "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/cantina-spearbit-coinbase-solady-report.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Coinbase Solady security review (January 2025).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/cantina-spearbit-coinbase-solady-report.pdf",
+        "location": "PDF pages 1–46"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/solady/audits/cantina-spearbit-coinbase-solady-report.md",
+        "location": "Page 1 through Page 46"
+      }
+    ]
+  },
+  {
+    "id": "report-e48be22a04f5",
+    "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/shung-solady-erc721-audit.pdf",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Shung Solady ERC721 security review (July 2023).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/shung-solady-erc721-audit.pdf",
+        "location": "PDF pages 1–15"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/solady/audits/shung-solady-erc721-audit.md",
+        "location": "Page 1 through Page 15"
+      }
+    ]
+  },
+  {
+    "id": "report-4d16c05ea86f",
+    "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/xuwinnie-solady-cbrt-proof.pdf",
+    "dimensions": [],
+    "description": "Solady cbrt and cbrtWad correctness proof (July 2024).",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "paxoslabs__transit-terminal-contracts/lib/solady/audits/xuwinnie-solady-cbrt-proof.pdf",
+        "location": "PDF pages 1–4"
+      },
+      {
+        "path": "context/derived/paxoslabs__transit-terminal-contracts/lib/solady/audits/xuwinnie-solady-cbrt-proof.md",
+        "location": "Page 1 through Page 4"
+      }
+    ]
+  },
+  {
+    "id": "report-catalogue",
+    "path": "context/reports.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Catalogue of supplied reports, repository disclosure documents and source-format coverage.",
+    "written_for_engagement": false,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/2026.12.27 - Final - Paxos Labs Collaborative Audit Report 1798378657.pdf",
+        "location": "Pages 1–35"
+      },
+      {
+        "path": "context/AUDIT_ENGINE_FINAL_PAXOS.md",
+        "location": "Sections 5 and 6.2"
+      }
+    ]
+  },
+  {
+    "id": "deduplication-guide",
+    "path": "context/deduplication-guidelines.md",
+    "dimensions": [],
+    "description": "Source-referenced guide to the selected Sherlock duplication requirements.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/judging-guidelines.md",
+        "location": "Sections 4, 5.10(3) and 6"
+      }
+    ]
+  }
+]

@@ -1,0 +1,155 @@
+name: Release Artifacts
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag name to attach artifacts to (e.g., v0.1.0). The tag must exist in the repository.'
+        required: true
+        type: string
+
+jobs:
+  build-and-upload:
+    name: Build & Upload Soroban Artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Determine release tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Using release tag: $TAG"
+
+      - name: Checkout code at tag
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', github.event.inputs.tag) || github.ref }}
+
+      - name: Stage extract-docs script from workflow ref
+        env:
+          WORKFLOW_SHA: ${{ github.sha }}
+        run: |
+          git cat-file -p "${WORKFLOW_SHA}:soroban/scripts/extract-docs.js" \
+            > /tmp/extract-docs.js
+          chmod +x /tmp/extract-docs.js
+          echo "Staged extract-docs.js from ${WORKFLOW_SHA}"
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none,wasm32-unknown-unknown
+
+      - name: Install Stellar CLI
+        uses: stellar/stellar-cli@v26.0.0
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            soroban/target
+          key: ${{ runner.os }}-cargo-soroban-${{ hashFiles('soroban/**/Cargo.toml', 'soroban/**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-soroban-
+
+      - name: Discover Soroban contracts
+        working-directory: soroban
+        run: |
+          cargo metadata --format-version 1 --no-deps > /tmp/soroban-metadata.json
+          jq -r '.packages[] as $pkg | $pkg.targets[] | select(.kind | index("cdylib")) | [$pkg.name, .name] | @tsv' \
+            /tmp/soroban-metadata.json > /tmp/soroban-contracts.tsv
+
+          if [ ! -s /tmp/soroban-contracts.tsv ]; then
+            echo "Error: no Soroban cdylib contracts found in the workspace"
+            exit 1
+          fi
+
+          echo "Contracts selected for release:"
+          cat /tmp/soroban-contracts.tsv
+
+      - name: Build Soroban contracts
+        working-directory: soroban
+        run: |
+          while IFS="$(printf '\t')" read -r package target; do
+            echo "Building $package ($target)"
+            stellar contract build --package "$package" --optimize
+          done < /tmp/soroban-contracts.tsv
+
+      - name: Package release assets
+        working-directory: soroban
+        run: |
+          asset_dir="$GITHUB_WORKSPACE/release-assets"
+          mkdir -p "$asset_dir"
+
+          while IFS="$(printf '\t')" read -r package target; do
+            release_wasm=""
+            for target_dir in \
+              target/wasm32v1-none/release \
+              target/wasm32-unknown-unknown/release; do
+              if [ -f "$target_dir/${target}.optimized.wasm" ]; then
+                release_wasm="$target_dir/${target}.optimized.wasm"
+                break
+              elif [ -f "$target_dir/${target}.wasm" ]; then
+                release_wasm="$target_dir/${target}.wasm"
+                break
+              fi
+            done
+
+            if [ -z "$release_wasm" ]; then
+              echo "Error: no WASM found for ${target} under target/wasm32v1-none or target/wasm32-unknown-unknown"
+              exit 1
+            fi
+
+            echo "Using $release_wasm"
+
+            cp "$release_wasm" "$asset_dir/${package}.wasm"
+            stellar contract info interface \
+              --wasm "$asset_dir/${package}.wasm" \
+              --output json-formatted > "$asset_dir/${package}.contractspec.json"
+            node /tmp/extract-docs.js \
+              "$asset_dir/${package}.contractspec.json" \
+              "$asset_dir/${package}.docs.json"
+          done < /tmp/soroban-contracts.tsv
+
+          echo "Release assets:"
+          ls -lh "$asset_dir"
+
+      - name: Create release if it does not exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; artifacts will be uploaded to it."
+          else
+            gh release create "$TAG" \
+              --repo "${{ github.repository }}" \
+              --verify-tag \
+              --title "Release $TAG" \
+              --notes "Soroban contract artifacts for $TAG"
+          fi
+
+      - name: Upload artifacts to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          gh release upload "$TAG" release-assets/* \
+            --repo "${{ github.repository }}" \
+            --clobber

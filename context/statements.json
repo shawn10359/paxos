@@ -1,0 +1,5361 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "context/AUDIT_ENGINE_FINAL_PAXOS.md",
+   "statements": [
+    {
+     "id": "S1",
+     "lines": [
+      23,
+      23
+     ],
+     "quote": "- **CoW Protocol GPv2Settlement.** Batch settlement of signed orders by a trusted solver, with `preApprove` in place of ERC-1271, like GPv2's `setPreSignature`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S2",
+     "lines": [
+      29,
+      29
+     ],
+     "quote": "- **One ledger, custody split from it.** Balances live only in the hub `Depot`, keyed by `(bytes28 accountId, bytes28 assetId)`. Real tokens stay in each chain's `VAULT`. The Depot never holds tokens, and the Turnstile only moves VAULT tokens when it executes a Withdrawal message.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S3",
+     "lines": [
+      31,
+      31
+     ],
+     "quote": "- **The epoch request/reservation system.** `RequestConductor` delays user outflows by one settlement epoch, so a user cannot pull funds out from under a batch the solver is building. It covers withdrawals, transfers and delayed-settlement repayments (2.5). A facilitated owner skips the delay, because the solver is trusted to coordinate with its own batches.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S4",
+     "lines": [
+      32,
+      32
+     ],
+     "quote": "- **Credits before debits in one zero-sum batch.** `SpotSwapConductor.settle` builds one `Depot.transferAmong` call. All buy mints come first, then all sell burns, then fee mints. The Depot checks free balance only on debits and checks zero-sum per asset at the end.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S5",
+     "lines": [
+      33,
+      33
+     ],
+     "quote": "- **Fees only from surplus.** Solver fees are mints to `SURPLUS_RECIPIENT_ACCOUNT_ID`. Because the batch must be zero-sum, they can only come from the gap between what users were filled at and their limit prices.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S6",
+     "lines": [
+      34,
+      34
+     ],
+     "quote": "- **Delayed settlement with 1% collateral.** In `DelayedSettlementSwapConductor`, a \"collateralized\" order posts `divUp(amount, 100)` at settlement and owes the rest. Its owner must request repayment within its `settlementPeriod` (at most 1 day), or repay through the facilitated path before then. If the leg is not repaid, the collateral goes to `PENALTY_RECIPIENT_ACCOUNT_ID` and the counterparty is refunded.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S7",
+     "lines": [
+      36,
+      36
+     ],
+     "quote": "- **Generic messages are gated by a whitelist.** A user can make the hub Turnstile call any whitelisted `(target, selector)`, from the hub or from a spoke. The Turnstile refuses targets on which the VAULT has approved it and selectors mapped to the TURNSTILE role, both when whitelisting and at execution. `setRoutable` also refuses the ERC-20 `transferFrom` selector.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S8",
+     "lines": [
+      47,
+      47
+     ],
+     "quote": "- EOA users are expected to use hub accounts, because this is simplest. They can deposit from any chain into their hub account (`DepositAction.toChainId` = the hub chain).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S9",
+     "lines": [
+      50,
+      50
+     ],
+     "quote": "- It cannot call hub contracts directly: there, `msg.sender` resolves to the hub account `(hub chainId, address)`, which is a different account.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S10",
+     "lines": [
+      59,
+      59
+     ],
+     "quote": "- **Smart-contract user (signatureless paths only).**",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S11",
+     "lines": [
+      60,
+      60
+     ],
+     "quote": "- A contract cannot produce an ECDSA signature, and there is no ERC-1271. So it can never use `facilitate`, and it can never submit a signed order.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S12",
+     "lines": [
+      62,
+      62
+     ],
+     "quote": "- `approve` + `Turnstile.dispatch` to deposit;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S13",
+     "lines": [
+      63,
+      63
+     ],
+     "quote": "- `preApprove(order)` instead of signing an order;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S14",
+     "lines": [
+      64,
+      64
+     ],
+     "quote": "- `requestWithdrawal` / `requestTransfer`, then execution once effective;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S15",
+     "lines": [
+      65,
+      65
+     ],
+     "quote": "- `requestOrderCancellation`;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S16",
+     "lines": [
+      66,
+      66
+     ],
+     "quote": "- `cancelWithdrawal` / `cancelTransfer`;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S17",
+     "lines": [
+      67,
+      67
+     ],
+     "quote": "- `requestRepay`, then `executeRepay` once effective.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S18",
+     "lines": [
+      69,
+      69
+     ],
+     "quote": "- **Trustless-execution user** (an EOA or a contract). Chooses to rely only on what the contracts guarantee, not on the backend.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S19",
+     "lines": [
+      70,
+      70
+     ],
+     "quote": "- It uses the same onchain paths as a smart-contract user and accepts the one-epoch delay on requests and onchain cancellations.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S20",
+     "lines": [
+      72,
+      72
+     ],
+     "quote": "- It still depends on SOLVER to include its orders in a batch, because inclusion is not guaranteed onchain (4.1).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S21",
+     "lines": [
+      78,
+      78
+     ],
+     "quote": "- call `Depot.advanceEpoch` after 24h;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S22",
+     "lines": [
+      79,
+      79
+     ],
+     "quote": "- execute anyone's effective request through `Turnstile.dispatch` (withdrawal), `UserConductor.executeTransfer` or `DelayedSettlementSwapConductor.executeRepay`;",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S23",
+     "lines": [
+      80,
+      80
+     ],
+     "quote": "- call `DelayedSettlementSwapConductor.resolveExpired` on expired escrows;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S24",
+     "lines": [
+      81,
+      81
+     ],
+     "quote": "- manually execute stuck CCIP messages.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S25",
+     "lines": [
+      84,
+      84
+     ],
+     "quote": "- **Pauser (PAUSER).** A dedicated ops EOA on every chain, not the multisig, with no delay, so the Turnstiles and the Depot can be paused immediately in an incident. It can only pause.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S26",
+     "lines": [
+      85,
+      85
+     ],
+     "quote": "- **Fast admin (FAST_ADMIN).** The protocol admin multisig, on every chain, with no execution delay. It unpauses, blocks messages, suspends a chain's messaging and changes peer gas limits immediately, so incident response does not wait out the 48h ADMIN delay. Pausing is deliberately easy (one EOA), while unpausing needs the multisig's higher level of trust.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S27",
+     "lines": [
+      108,
+      108
+     ],
+     "quote": "4. **Requested withdrawal (the escape hatch; required for spoke-owned accounts).**",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S28",
+     "lines": [
+      125,
+      125
+     ],
+     "quote": "11. **Facilitation fee.** The solver charges for facilitating, and enforcement is off-chain: SOLVER does not submit a user's action unless the user also signed the fee. The contracts do not require a fee.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S29",
+     "lines": [
+      131,
+      131
+     ],
+     "quote": "- Everything under `test/` and `lib/` is out of scope as code under review. A vulnerability in a `lib/` dependency (OpenZeppelin AccessManager/AccessManaged/Pausable, Solady ECDSA/EIP712/SafeTransferLib/FixedPointMathLib/SafeCastLib, Chainlink CCIP `CCIPReceiver`/`Client`/`ExtraArgsCodec`/`FinalityCodec`, Predicate `IFreezable`) is in scope only where it causes an impact in an in-scope contract.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S30",
+     "lines": [
+      132,
+      132
+     ],
+     "quote": "- The `VAULT` contracts themselves are out of scope. Each is an address outside the protocol (a Safe, an MPC wallet or a contract); see 3.3.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S31",
+     "lines": [
+      133,
+      133
+     ],
+     "quote": "- The deploy scripts (`script/Deploy.s.sol`, `script/FinalizeHub.s.sol`, `script/base/TransitDeployLib.sol`) are in scope. They set the production roles, routes and whitelists described in 4.1 and 4.2. The configs under `deploy/config/` hold placeholder values and are out of scope; 4.2 gives the production values. `test/integration/SharedSetup.sol` deploys through `TransitDeployLib` and is not itself in scope.",
+     "dimensions": {
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S32",
+     "lines": [
+      159,
+      159
+     ],
+     "quote": "The Depot cannot be redeployed: every conductor points at it immutably.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S33",
+     "lines": [
+      170,
+      170
+     ],
+     "quote": "- `reserve` does not check balance. 6.1 (**Over-reservation**) states the intended behavior that follows and its limit.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S34",
+     "lines": [
+      182,
+      182
+     ],
+     "quote": "The only exceptions are ADMIN `forceTransferFrom` and VAULT actions taken outside the protocol.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S35",
+     "lines": [
+      186,
+      186
+     ],
+     "quote": "- Only conductors call the primitives. Conductors are in scope and must pass valid IDs and enforce user authorization before calling.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S36",
+     "lines": [
+      231,
+      231
+     ],
+     "quote": "**Invariant (free balance is stable within an epoch).** Within an epoch, an account's `freeBalanceOf` can decrease only through actions SOLVER submits (a `settle`, or a facilitated action) or through ADMIN `forceTransferFrom`. Every other debit executes or resolves an effective request, and debits at most what that request's reservation already took out of free balance. A new request counts against free balance only from the next epoch. SOLVER relies on this to build batches, and to collect facilitation fees (1.4 flow 11), against free balances it reads during the epoch. A user-initiated path that breaks it is in scope.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S37",
+     "lines": [
+      252,
+      252
+     ],
+     "quote": "- Cancellation: the owner can cancel a withdrawal or transfer request once it is effective. Repay requests cannot be cancelled (6.1).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S38",
+     "lines": [
+      281,
+      281
+     ],
+     "quote": "- `assetChainId` is the chain the tokens are released on, and `to` is the recipient there. A withdrawal whose `to` cannot receive the token, or whose destination chain has no configured peer, is the caller's responsibility. With no peer, the whole dispatch reverts atomically and nothing is burned.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S39",
+     "lines": [
+      310,
+      310
+     ],
+     "quote": "- Only ECDSA is accepted; there is no ERC-1271.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S40",
+     "lines": [
+      327,
+      327
+     ],
+     "quote": "- There is no un-cancel.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S41",
+     "lines": [
+      335,
+      335
+     ],
+     "quote": "**Edge cases & intentional behavior** — see 6.1 Spot swaps.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S42",
+     "lines": [
+      343,
+      343
+     ],
+     "quote": "**Appendix A.3 (pricing).** There is no AMM and no onchain price. Prices are only users' signed limits; execution quality is up to the solver (see 4.1).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S43",
+     "lines": [
+      358,
+      358
+     ],
+     "quote": "**Mechanics & math —** `settle(epoch, orders[], signatures[], PairedFill[] {orderIndexes[2], amounts[2], fees[2]})`**, SOLVER only**",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S44",
+     "lines": [
+      364,
+      364
+     ],
+     "quote": "- the tokens don't mirror (`first.sell == second.buy` and `first.buy == second.sell`, both chainId and address);",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S45",
+     "lines": [
+      416,
+      416
+     ],
+     "quote": "- A collateralized-order signer commits to requesting repayment of `amount − collateral` by the deadline, and to holding that amount as free hub balance when the request is executed or resolved. Funding that balance (deposit latency, CCIP latency for spoke-owned accounts) is their responsibility; see 6.1.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S46",
+     "lines": [
+      491,
+      491
+     ],
+     "quote": "- Arbitrary calls are limited to whitelisted routes.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S47",
+     "lines": [
+      512,
+      512
+     ],
+     "quote": "- **Provider.** Chainlink CCIP is trusted for authenticity and delivery (3.3). Messages are unordered. Replay protection is the Turnstile's `messageStatus`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S48",
+     "lines": [
+      513,
+      513
+     ],
+     "quote": "- **Trusted senders.** One peer adapter per chain, set by ADMIN. The source chainId the Turnstile receives comes from the adapter's mapping, not from the payload, so a spoke cannot spoof another chain's accounts.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S49",
+     "lines": [
+      542,
+      542
+     ],
+     "quote": "| Ethereum | 1 | Hub: Depot, all conductors, AddressFreezeList, Turnstile, VAULT, CCIPMessagingAdapter | Public |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S50",
+     "lines": [
+      543,
+      543
+     ],
+     "quote": "| Arbitrum One | 42161 | Spoke: Turnstile, VAULT, CCIPMessagingAdapter | Sequencer-ordered (private) |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S51",
+     "lines": [
+      544,
+      544
+     ],
+     "quote": "| Robinhood Chain | 4663 | Spoke: Turnstile, VAULT, CCIPMessagingAdapter | Sequencer-ordered (private) |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S52",
+     "lines": [
+      546,
+      546
+     ],
+     "quote": "The contracts are chain-agnostic, and further spokes are intended on other EVM chains that support the `osaka` EVM version, have a CCIP lane to the hub, and follow standard Ethereum semantics for `block.timestamp`, `CREATE`/`CREATE2` and ERC-20 transfers. Chain-specific findings are in scope for the three chains above. A finding that holds on any chain meeting these requirements is also in scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S53",
+     "lines": [
+      555,
+      555
+     ],
+     "quote": "- Ethereum: USDC, USDT, USDG.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S54",
+     "lines": [
+      556,
+      556
+     ],
+     "quote": "- Arbitrum One: USDC, USDT, USDG.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S55",
+     "lines": [
+      557,
+      557
+     ],
+     "quote": "- Robinhood Chain: USDG.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S56",
+     "lines": [
+      560,
+      560
+     ],
+     "quote": "- **Issuer blocklists**, where `transfer`/`transferFrom` reverts when the sender or recipient is blocklisted by the token issuer (USDC, USDT and USDG style).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S57",
+     "lines": [
+      561,
+      561
+     ],
+     "quote": "- **Issuer pause**, where all transfers revert while the token is paused.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S58",
+     "lines": [
+      564,
+      564
+     ],
+     "quote": "- **Not supported:** missing or false return values beyond what Solady `SafeTransferLib` handles, fee-on-transfer (including USDT if its fee parameter is ever set above 0), rebasing, ERC-777 or other transfer hooks, and issuer actions that seize or burn the VAULT's or the Turnstile's balance. Findings that depend on these are out of scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S59",
+     "lines": [
+      566,
+      566
+     ],
+     "quote": "USDC, USDT and USDG are supported on the chains listed above, including their issuer blocklists and issuer pause. A user must not lose ledger balance or tokens because one of these behaviors is not handled as 6.1 describes under \"Blocklisted or paused token\". A report that shows this is a true finding.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S60",
+     "lines": [
+      570,
+      570
+     ],
+     "quote": "- **Chainlink CCIP** carries every cross-chain message (Router, OnRamp/OffRamp). It is trusted for authenticity, integrity and eventual delivery.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S61",
+     "lines": [
+      571,
+      571
+     ],
+     "quote": "- It is not trusted for timing. Delivery can be delayed (finality, lane congestion, outages); 4.3 sets the consequences.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S62",
+     "lines": [
+      574,
+      574
+     ],
+     "quote": "- **VAULT (one per chain).** An address outside the protocol that holds deposited tokens and has approved its Turnstile for `type(uint256).max`. It may be a wallet (a Safe or an MPC wallet) or a smart-contract vault system. Such a system could, for example, put idle balances to work in external protocols, or rebalance custody between chains, and recall the tokens before they are needed. Whatever its implementation, it is fully trusted: to keep that approval, to have the tokens available when the Turnstile pulls a withdrawal release, and not to move tokens out except through the Turnstile, its own trusted custody operations, or an ADMIN-approved recovery. In the configuration described in 4.2, the Turnstile reaches the VAULT only through the token's `transferFrom(VAULT, …)` and never calls the VAULT itself.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S63",
+     "lines": [
+      576,
+      576
+     ],
+     "quote": "- **Token issuers** (allow-listed stablecoins). Trusted not to blocklist or seize the VAULT or Turnstile addresses. Blocklisting of user addresses is covered in 3.2 and 6.1.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S64",
+     "lines": [
+      591,
+      591
+     ],
+     "quote": "No Turnstile event reports a message's execution by its hash. A released withdrawal emits `WithdrawalReleased(to, asset, amount)`, which does not include the message hash; executed Deposit and Generic messages emit no Turnstile event on the destination. The backend polls `messageStatus`; this is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S65",
+     "lines": [
+      601,
+      601
+     ],
+     "quote": "- **ADMIN (0) — Fully trusted.** A multisig with a 48h execution delay. It can call every unmapped function: configuration, `Depot.forceTransferFrom`, `setRoutable`, `setPeer`, `setRequestedFinality`, `setAddressFreezeList`, and role grants. The deployer wires everything, then grants ADMIN to the multisig with the delay and renounces its own: each spoke at the end of its `Deploy`, the hub in `FinalizeHub` after peering the hub to every spoke.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S66",
+     "lines": [
+      602,
+      602
+     ],
+     "quote": "- **PAUSER (1) — Partially trusted.** An ops EOA on every chain. It can call `Turnstile.pause` and `Depot.pause` at any time. It must not be able to unpause, move funds, or change configuration. A pause stops users' deposits, withdrawals, transfers and trades until FAST_ADMIN acts; this is intended (see 4.3).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S67",
+     "lines": [
+      603,
+      603
+     ],
+     "quote": "- **FAST_ADMIN (7) — Fully trusted.** The protocol admin multisig, granted on every chain with no execution delay. Calls `Turnstile.unpause`, `Depot.unpause`, `Turnstile.blockMessage`, and the adapter's `setAllowMessagesFromChain`, `setAllowMessagesToChain` and `setPeerGasLimit`. Unpausing is restricted to the multisig on purpose: pausing is easy and unpausing requires the highest level of trust. These calls take effect without the 48h window, so a wrongly blocked message or wrongly suspended chain is not preceded by any notice to users. This is intended: ADMIN and FAST_ADMIN are the same multisig.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S68",
+     "lines": [
+      604,
+      604
+     ],
+     "quote": "- **MESSAGING_ADAPTER (2) — Fully trusted.** The local `CCIPMessagingAdapter` contract (in scope). Calls `Turnstile.handleReceivedMessage`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S69",
+     "lines": [
+      605,
+      605
+     ],
+     "quote": "- **CONDUCTOR (4) — Fully trusted.** The four conductor contracts (in scope). They call the Depot primitives and `advanceEpoch`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S70",
+     "lines": [
+      606,
+      606
+     ],
+     "quote": "- **TURNSTILE (5) — Fully trusted.** The hub Turnstile contract. Calls `HubWarehouseConductor.receiveDeposit` and `executeWithdrawal`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S71",
+     "lines": [
+      607,
+      607
+     ],
+     "quote": "- **SOLVER (3) — Partially trusted.** The Terminal backend key, on every chain.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S72",
+     "lines": [
+      609,
+      609
+     ],
+     "quote": "- **Not trusted for liveness.** SOLVER may go offline, stop settling or facilitating, or ignore any user's orders and actions at any time. Every user must still be able to exit without SOLVER: request a withdrawal or transfer, then once the epoch advances (anyone can call `advanceEpoch` 24 hours after the last advance), have anyone execute it. A finding showing that a user who is not frozen, with the protocol unpaused, cannot exit this way is in scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S73",
+     "lines": [
+      611,
+      611
+     ],
+     "quote": "- *Include orders and signed actions* (including acting on `PreApproved` events). If it does not, the user's order is not filled or their facilitated action is not executed. The user can still exit through the request path.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S74",
+     "lines": [
+      612,
+      612
+     ],
+     "quote": "- *Choose fill amounts, prices at or above each limit, and fees from surplus.* The contracts bound these (see \"must not\" below). Within those bounds, a user receives exactly their limit or better, and gets no guaranteed share of price improvement.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S75",
+     "lines": [
+      613,
+      613
+     ],
+     "quote": "- *Honor cancellations sent to the API.* If it does not, an order the user cancelled only off-chain can still be filled at or above its limit until an onchain `requestOrderCancellation` takes effect. The loss is that user's unwanted trade, at their own signed terms.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S76",
+     "lines": [
+      614,
+      614
+     ],
+     "quote": "- *Not facilitate an instant withdrawal, transfer or repayment that pulls funds a batch it is settling relies on.* If it does, its own `settle` reverts (`InsufficientBalance`), and settlement is delayed until it rebuilds the batch.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S77",
+     "lines": [
+      615,
+      615
+     ],
+     "quote": "- *Simulate, gas and isolate the user actions it submits.* Any user can make their own action revert, or use more gas than SOLVER simulated, between simulation and inclusion: for example by moving tokens or allowance, by a failing or gas-heavy `permit`, or by setting EIP-7702 code on the owner address. Such an action reverts or makes expensive the `facilitate` or `settle` call that contains it. SOLVER bears that gas and bridge cost and the delay to the other actions in that call, and is responsible for excluding such actions and users.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S78",
+     "lines": [
+      616,
+      616
+     ],
+     "quote": "- *Submit* `settle` *with the current epoch and serialize Spot and Delayed settles.* If it does not, the settle reverts `BadEpoch`, delaying only that batch.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S79",
+     "lines": [
+      617,
+      617
+     ],
+     "quote": "- *Set* `bridgeFee`*,* `messageGas` *and* `noExecutionAddress` *for actions it submits.* SOLVER pays the bridge fee and loses any overpayment. Too little `messageGas`, or `noExecutionAddress` set, leaves the message at CCIP until someone manually executes it, delaying only that action.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S80",
+     "lines": [
+      624,
+      624
+     ],
+     "quote": "- stop a user from exiting through the request path (flow 4).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S81",
+     "lines": [
+      625,
+      625
+     ],
+     "quote": "- **FREEZE_MANAGER (6) — Partially trusted.** Predicate's freeze manager, granted on the hub only. It can freeze and unfreeze any address, which applies under every chainId on the hub ledger. A frozen address cannot debit any of its ledger accounts, including withdrawals, transfers, sells and repayments, until it is unfrozen; this is intended. It must not be able to move funds. It is trusted never to freeze a protocol contract's address or a protocol-controlled account, such as `DelayedSettlementSwapConductor`, whose Depot account holds every escrow, or the surplus and penalty recipients. A finding that requires FREEZE_MANAGER to freeze one of these is out of scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S82",
+     "lines": [
+      626,
+      626
+     ],
+     "quote": "- **SURPLUS_RECIPIENT_ACCOUNT_ID / PENALTY_RECIPIENT_ACCOUNT_ID.** Immutable ledger accounts fixed at conductor deployment, controlled by the protocol. Not roles.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S83",
+     "lines": [
+      628,
+      628
+     ],
+     "quote": "- **Upgrade authority.** No contract is a proxy, and no code is upgradeable in place. ADMIN (multisig, 48h delay) can swap modules:",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S84",
+     "lines": [
+      629,
+      629
+     ],
+     "quote": "- deploy new conductors, map their roles, and grant CONDUCTOR;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S85",
+     "lines": [
+      631,
+      631
+     ],
+     "quote": "- change the MessagingAdapter and peers;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S86",
+     "lines": [
+      632,
+      632
+     ],
+     "quote": "- change the `AddressFreezeList`;",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S87",
+     "lines": [
+      635,
+      635
+     ],
+     "quote": "The `Depot` is permanent. Ledger balances stranded by a swap can be moved by ADMIN with `forceTransferFrom`. Tokens are held by VAULTs outside the protocol.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S88",
+     "lines": [
+      637,
+      637
+     ],
+     "quote": "A report may assume that SOLVER, PAUSER or FREEZE_MANAGER is malicious or compromised. Each role keeps these limits even then:",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S89",
+     "lines": [
+      639,
+      639
+     ],
+     "quote": "- **SOLVER — partially trusted.** Must not be able to fill an order without the owner's signature or pre-approval, in a way that makes the order's owner lose funds.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S90",
+     "lines": [
+      644,
+      644
+     ],
+     "quote": "- **PAUSER — partially trusted.** Must not be able to unpause, move funds or change configuration, in a way that makes users lose funds.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S91",
+     "lines": [
+      646,
+      646
+     ],
+     "quote": "- **FREEZE_MANAGER — partially trusted.** A malicious or compromised FREEZE_MANAGER can freeze any address and block its withdrawals, transfers, sells and repayments. The role can be revoked and the key rotated, and service resumes without lasting damage. The affected users bear the delay. This is intended, and it is not a Medium or higher finding.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S92",
+     "lines": [
+      655,
+      655
+     ],
+     "quote": "- One peer per chain, for hub↔spoke pairs only. Spokes do not peer with each other. The contracts do not check that each message type travels in its expected direction (for example, that Withdrawal messages come only from the hub) or that peers are one-to-one; they rely on this configuration. A finding that requires any other peer configuration is out of scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S93",
+     "lines": [
+      658,
+      658
+     ],
+     "quote": "- `Turnstile.setAssetWhitelisted` (ADMIN, per chain). Each chain's Turnstile whitelists only that chain's own token contracts:",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S94",
+     "lines": [
+      659,
+      659
+     ],
+     "quote": "- Ethereum (hub): USDC, USDT, USDG.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S95",
+     "lines": [
+      660,
+      660
+     ],
+     "quote": "- Arbitrum One: USDC, USDT, USDG.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S96",
+     "lines": [
+      661,
+      661
+     ],
+     "quote": "- Robinhood Chain: USDG.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S97",
+     "lines": [
+      663,
+      663
+     ],
+     "quote": "- `HubWarehouseConductor.requestWithdrawal` and `cancelWithdrawal`;",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S98",
+     "lines": [
+      664,
+      664
+     ],
+     "quote": "- `UserConductor.requestTransfer`, `executeTransfer` and `cancelTransfer`;",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S99",
+     "lines": [
+      665,
+      665
+     ],
+     "quote": "- `SpotSwapConductor.preApprove` and `requestOrderCancellation`;",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S100",
+     "lines": [
+      666,
+      666
+     ],
+     "quote": "- `DelayedSettlementSwapConductor.preApprove`, `requestOrderCancellation`, `requestRepay`, `executeRepay` and `resolveExpired`.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S101",
+     "lines": [
+      668,
+      668
+     ],
+     "quote": "No TURNSTILE-mapped selector, no `transferFrom` selector, and no target on which the VAULT has approved the Turnstile can be routed (enforced). ADMIN never routes any other token contract and never routes a VAULT as a Generic target (configuration).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S102",
+     "lines": [
+      670,
+      670
+     ],
+     "quote": "- **VAULT as a call target.** ADMIN never configures any VAULT address as a `setRoutable` target, as `hubWarehouseConductor` or as `messagingAdapter`. A finding that requires any VAULT to be configured as a Turnstile call target is out of scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S103",
+     "lines": [
+      682,
+      682
+     ],
+     "quote": "- Expected operation (not a trust assumption; see 4.1): runs the batch auction about every 2 minutes, calls `settle` with the current epoch, serializes Spot and Delayed settles, relays facilitated actions and honors off-chain cancellations.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S104",
+     "lines": [
+      683,
+      683
+     ],
+     "quote": "- If it is offline: users cannot trade or use facilitated actions. A withdrawal or transfer request becomes executable by anyone once `advanceEpoch` is called, at most 24 hours after the last advance. Spoke-owned accounts also wait for CCIP delivery. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S105",
+     "lines": [
+      684,
+      684
+     ],
+     "quote": "- **Epoch advance race.** A permissionless `advanceEpoch` landing before a pending `settle` makes that settle revert `BadEpoch`, and the solver rebuilds the batch; this is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S106",
+     "lines": [
+      685,
+      685
+     ],
+     "quote": "- **CCIP liveness.** If CCIP is delayed, down, or refuses sends, deposits are not credited, cross-chain withdrawals are not released, and spoke-owned accounts' Generic actions (requests, including repay requests, pre-approvals and cancellations) are not delivered until it recovers. CCIP refusing sends covers its fee cap during destination gas spikes (sends with `noExecutionAddress` avoid the execution fee), and a lane that stops accepting the configured `requestedFinality`, which stays blocked until ADMIN reconfigures it after the 48h delay. The user bears the delay, including a missed repayment deadline (6.1 Delayed settlement); this is intended. Tokens are not lost: deposits sit in the source VAULT, and burned withdrawals are released when the message is delivered or manually executed.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S107",
+     "lines": [
+      686,
+      686
+     ],
+     "quote": "- **Re-orgs.** Messages are sent after the block depth set in 4.2 (15 blocks). A source-chain re-org within that depth cannot affect messages, because CCIP sends only after it. A re-org deeper than the configured depth is out of scope: it could deliver a message whose source transaction no longer exists, for example crediting a deposit on the hub whose tokens never reached the source VAULT, a loss to the protocol. The depth is a block count, not full finality, chosen on purpose for speed. On a sequencer-ordered spoke, 15 blocks is a few seconds of sequencer confirmations. The sequencers of the chains in 3.1 are trusted not to re-org or drop transactions they have included. A finding that the configured depth is shorter than a chain's full finality, or that requires a sequencer to re-org or drop included transactions, is out of scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S108",
+     "lines": [
+      687,
+      687
+     ],
+     "quote": "- **Sequencer downtime on a sequencer-ordered spoke.** Deposits, releases and spoke-originated actions on that chain are delayed until the sequencer resumes. The user bears the delay; this is intended. A missed repayment deadline caused by this is covered in 6.1, Delayed settlement.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S109",
+     "lines": [
+      689,
+      689
+     ],
+     "quote": "- **Pauses.** The pauser EOA pauses in an incident; the admin multisig unpauses (FAST_ADMIN). For the delayed-settlement interaction, see 6.2. Each Turnstile pause and the Depot pause are independent. A Turnstile pause stops user entry through that Turnstile, including spoke-originated order cancellations and repay requests. Settles keep running unless the Depot is paused. During a Turnstile-only pause, an owner whose cancellation cannot be delivered can still be filled at or above their signed limit; that owner bears this, and it is intended. Ops pauses the Turnstiles and the Depot together in an incident.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S110",
+     "lines": [
+      698,
+      698
+     ],
+     "quote": "- I-05 (`842ecaf`): deposit and generic message salts are the EIP-712 hash of the originating action, which binds them to the sending Turnstile; see 1.2 and 2.6.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S111",
+     "lines": [
+      699,
+      699
+     ],
+     "quote": "- I-06 (`b55506f`): `Filled` reports the buy amount net of fees, and `FeeApplied` reports the fee; see 2.5.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S112",
+     "lines": [
+      700,
+      700
+     ],
+     "quote": "- I-07 (`3612bc7`): a collateralized leg with zero debt reverts `ZeroDebt`; see 2.5.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S113",
+     "lines": [
+      702,
+      702
+     ],
+     "quote": "- **Sherlock collaborative audit** (December 9–15, 2026) of branch `nick/main` at `f2994306200f7fde2fbc9462a7349e849d057eea`. Report uploaded as `2026.12.27 - Final - Paxos Labs Collaborative Audit Report 1798378657.pdf`. It has 15 findings: 0 High, 2 Medium and 13 Low/Info. 6 are resolved and 9 are acknowledged.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S114",
+     "lines": [
+      707,
+      707
+     ],
+     "quote": "- M-1 (#30): repayments moved onto the request system (`requestRepay` / `executeRepay`), replacing `repay`, so an owner can no longer lower their free balance immediately by repaying without SOLVER; see 2.2 and 2.5. `executeTransfer` still executes for 0 instead of reverting when free balance is short, which is intended; see 6.1 Request system.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S115",
+     "lines": [
+      708,
+      708
+     ],
+     "quote": "- M-2 (#38): `Action.noExecutionAddress` allows sending a message without paid CCIP execution; see 2.7.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S116",
+     "lines": [
+      711,
+      711
+     ],
+     "quote": "- L-6 (#36): the `IDepot.advanceEpoch` comment no longer says that ADMIN can advance the epoch. The role mapping is unchanged: only CONDUCTOR can call it in the first 24 hours after an advance; see 2.1.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S117",
+     "lines": [
+      712,
+      712
+     ],
+     "quote": "- L-12 (#45): `requestRepay` and `executeRepay` take arrays of legs, so a spoke owner can repay several matches with one message. The number of matches per order is not capped; see 2.5.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S118",
+     "lines": [
+      715,
+      715
+     ],
+     "quote": "- L-1 (#31): freezing `DelayedSettlementSwapConductor` locks its escrows; see FREEZE_MANAGER in 4.1.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S119",
+     "lines": [
+      716,
+      716
+     ],
+     "quote": "- L-2 (#32): the gas forwarded to `permit` is not capped, so a depositor with EIP-7702 code can waste SOLVER's gas; see SOLVER's duties in 4.1.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S120",
+     "lines": [
+      717,
+      717
+     ],
+     "quote": "- L-4 (#34): collateral rounds up per fill; see 6.1 Delayed settlement.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S121",
+     "lines": [
+      718,
+      718
+     ],
+     "quote": "- L-7 (#37): a 15-block finality on the spokes is shorter than full finality; see Re-orgs in 4.3.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S122",
+     "lines": [
+      719,
+      719
+     ],
+     "quote": "- L-8 (#39): a delayed-settlement order with `partiallyFillable = false` can end up partly swapped; see 6.1 Delayed settlement.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S123",
+     "lines": [
+      720,
+      720
+     ],
+     "quote": "- L-9 (#41): changing `requestedFinality` takes 48 hours, even if a lane rejects every send; see CCIP liveness in 4.3.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S124",
+     "lines": [
+      721,
+      721
+     ],
+     "quote": "- L-10 (#42): collateral is forfeited even when a freeze caused the missed repayment; see 6.1 Delayed settlement.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S125",
+     "lines": [
+      722,
+      722
+     ],
+     "quote": "- L-11 (#44): a Turnstile pause blocks order cancellations from spokes but not fills; see Pauses in 4.3.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S126",
+     "lines": [
+      723,
+      723
+     ],
+     "quote": "- L-13 (#46): Withdrawal messages have no source check and `setPeer` has no one-to-one check; see `setPeer` in 4.2.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S127",
+     "lines": [
+      735,
+      735
+     ],
+     "quote": "- **Over-reservation.** `Depot.reserve` does not check balance, so an account's reservations (from any mix of withdrawal, transfer and repay requests) can exceed its balance. Effective requests are then funded in whatever order executors call them. Withdrawal and transfer requests executed later receive less or 0 (non-partial requests receive 0), and those requests are still consumed. An underfunded repay request makes `executeRepay` revert, and `resolveExpired` then consumes it and leaves the leg unpaid (6.1 Delayed settlement). Only the over-reserving account's own requests are affected, and no funds move to any account the owner did not sign for. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S128",
+     "lines": [
+      736,
+      736
+     ],
+     "quote": "- **Debits only.** `Depot.transferAmong` checks free balance only on debits, in array order. Every caller that orders credits before debits lets an account spend, in the same batch, what that batch credits to it. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S129",
+     "lines": [
+      737,
+      737
+     ],
+     "quote": "- **ADMIN override.** `Depot.forceTransferFrom` (ADMIN) moves any balance regardless of pause, freeze, reservation or account validity. Any account can lose ledger balance this way, which is ADMIN's trusted recovery and compliance power. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S130",
+     "lines": [
+      738,
+      738
+     ],
+     "quote": "- **Pause leaves time running.** A Depot pause does not stop `advanceEpoch`. Requests become effective and epochs advance during a pause, which harms no one by itself. This is intended. (The delayed-settlement interaction is in 6.2.)",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S131",
+     "lines": [
+      742,
+      742
+     ],
+     "quote": "- **Requests don't protect funds within their own epoch.** A withdrawal, transfer or repayment requested in epoch E reserves its amount only from epoch E+1. The settle that closes epoch E can still spend those funds to fill the owner's own signed orders. The request then executes for less or 0 (for a repay request, `executeRepay` reverts and the leg is left unpaid at resolution unless the owner adds balance), and the owner keeps the trade proceeds at or above their limits. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S132",
+     "lines": [
+      743,
+      743
+     ],
+     "quote": "- **Anyone can execute.** Anyone may execute any effective withdrawal, transfer or repay request, at any time, in any order. The owner loses the ability to choose which of their effective requests is funded first (see over-reservation). This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S133",
+     "lines": [
+      744,
+      744
+     ],
+     "quote": "- **Expired and voided requests are consumed.** Executing an effective request whose `deadline` has passed, or whose recipient is zero (`to == address(0)` for withdrawals; a `(toChainId, to)` with a zero chainId or zero address for transfers), consumes it, releases its reservation, and moves no funds. The owner's request is spent without effect. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S134",
+     "lines": [
+      745,
+      745
+     ],
+     "quote": "- **A transfer can execute for 0 without reverting.** `UserConductor.executeTransfer` consumes the request and moves 0 when the owner's free balance is 0, or is short of a non-partially-fillable amount. It does not revert, so that a user who lowers their balance by front-running cannot make the whole `facilitate` call revert and deny service to the other actions in it. This includes a facilitation fee transfer (1.4 flow 11): the main action can execute while the fee transfer moves 0, and SOLVER then bears the bridge fee, the gas and the uncollected fee. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S135",
+     "lines": [
+      746,
+      746
+     ],
+     "quote": "- **A reservation can take effect just before a facilitated action.** A withdrawal, transfer or repay request made in epoch E lowers the owner's free balance from epoch E+1. If the epoch advances between SOLVER's balance check and its `facilitate` call, a fee transfer in that call can move less than the signed fee, or 0. SOLVER controls this timing: its own settles advance the epoch, and anyone else can advance it only 24 hours after the last advance. SOLVER is responsible for checking pending reservations and ordering its calls around epoch advances, and bears any uncollected fee and bridge cost. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S136",
+     "lines": [
+      747,
+      747
+     ],
+     "quote": "- **Cancel only once effective.** `cancelWithdrawal` and `cancelTransfer` work only once the request is effective (one epoch after the request). The owner's funds stay reserved until then. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S137",
+     "lines": [
+      748,
+      748
+     ],
+     "quote": "- **Facilitated owners skip the delay.** A facilitated owner (a hub-owned account signing through SOLVER) can execute a withdrawal, transfer or repayment with no prior request, in the current epoch; a repayment only until `escrowDeadline`. Spoke-owned accounts never get this path. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S138",
+     "lines": [
+      749,
+      749
+     ],
+     "quote": "- **Wrong destination is the user's loss.** A withdrawal or transfer to a `to` or `(toChainId, to)` that the owner does not control on that chain, or that cannot hold or receive the token, loses only the owner's own funds. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S139",
+     "lines": [
+      753,
+      753
+     ],
+     "quote": "- **Expiry is epoch-based.** An order is expired only when `expiresAt <= lastEpochAdvancedAt`, so it can still be filled after its wall-clock expiry until the next epoch advance. The owner can be filled in the settle that closes the epoch in which `expiresAt` passed, always at or above their limit price. This is intended. It keeps every order SOLVER reads during an epoch fillable in that epoch's batch. A wall-clock expiry check would let orders expire under a batch already being built, which is the property 2.2's invariant protects for balances.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S140",
+     "lines": [
+      754,
+      754
+     ],
+     "quote": "- **Onchain cancellations take effect next epoch.** An onchain `requestOrderCancellation` that is not facilitated takes effect at `settlementEpoch + 1`. The order can still be filled at or above its limit in the current epoch's settle. Cancellations cannot be undone, and an earlier pending cancellation is kept. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S141",
+     "lines": [
+      755,
+      755
+     ],
+     "quote": "- **Pre-approval is permanent.** `preApprove` cannot be revoked; the owner stops a pre-approved order with `requestOrderCancellation`. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S142",
+     "lines": [
+      756,
+      756
+     ],
+     "quote": "- **Fee surplus goes to the protocol.** Surplus between users' limits and the batch's clearing outcome can be taken as fees by SOLVER, up to the full surplus. Users receive exactly their limit-or-better amounts and no share of price improvement is guaranteed. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S143",
+     "lines": [
+      757,
+      757
+     ],
+     "quote": "- **No ERC-1271.** Smart-contract owners must use `preApprove`. A contract that cannot make the `preApprove` call (directly or through a Generic message) cannot trade. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S144",
+     "lines": [
+      758,
+      758
+     ],
+     "quote": "- **One bad fill reverts the batch.** A single bad fill reverts the whole `settle`: a zero amount, a frozen owner, insufficient free balance, a bad receiver account, or a `NotZeroSum` batch. In delayed settlement every entry in `orders` is recorded, so a non-partially-fillable order with no fill also reverts `NotPartiallyFillable`. Only the solver's transaction fails. This is intended. It does not cover a user-initiated path that breaks the free-balance invariant in 2.2, which is in scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S145",
+     "lines": [
+      762,
+      762
+     ],
+     "quote": "- **Penalty goes to the protocol.** A collateralized leg that is still unpaid when `resolveExpired` unwinds its escrow forfeits its collateral (`divUp(amount, 100)`) to `PENALTY_RECIPIENT_ACCOUNT_ID`. The counterparty receives its own escrowed amount back and no share of the penalty. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S146",
+     "lines": [
+      763,
+      763
+     ],
+     "quote": "- **Repayment risk is the signer's own.** A collateralized-order owner whose leg is unpaid at resolution loses their own collateral. This covers: no repay request made by `escrowDeadline` (and no facilitated repayment before it); insufficient free balance or their own freeze when the request is executed or resolved; other reservations; CCIP or sequencer delays for spoke-owned accounts; and deposits not yet credited. A collateralized order signed with `settlementPeriod = 0` can have its repay request made only in the settle block. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S147",
+     "lines": [
+      764,
+      764
+     ],
+     "quote": "- **A repay request extends the deadline by up to one epoch.** A repay request made by `escrowDeadline` becomes effective only at the next epoch. Until then `resolveExpired` skips the escrow, and once it is effective the request can still be executed by `executeRepay` or settled by `resolveExpired`, after the deadline. `requestRepay` does not check balance. So the collateralized owner can request just before the deadline and decide whether to fund the repayment until the first epoch after the deadline, which starts at most 24 hours after the previous epoch advance (anyone can call `advanceEpoch` then). Whenever `settlementPeriod` is shorter than the time between epochs, every non-facilitated repayment is settled after the deadline in this way. The non-collateralized counterparty's funds stay escrowed for that extra time, and it bears the price movement over it; neither party is filled outside its signed limits and the counterparty is refunded in full if the leg is not repaid. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S148",
+     "lines": [
+      765,
+      765
+     ],
+     "quote": "- **Repay requests cannot be cancelled.** A repay request's debt stays reserved until `executeRepay` or `resolveExpired` consumes it. The requester's own funds are locked until then; anyone can call `resolveExpired` from the first epoch after `escrowDeadline`, and it always consumes the request, even for a frozen or underfunded owner. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S149",
+     "lines": [
+      766,
+      766
+     ],
+     "quote": "- **Counterparty funds locked until resolution.** A non-collateralized counterparty's funds stay escrowed until `_release` or an unwind by `resolveExpired`: up to `settlementPeriod` (at most 1 day), plus the repay-request extension above, and then until someone calls `resolveExpired`. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S150",
+     "lines": [
+      767,
+      767
+     ],
+     "quote": "- `resolveExpired` **can complete the swap.** When `resolveExpired` repays the remaining legs from effective repay requests, it releases the escrow (paying both receivers and the fees) instead of unwinding it. Both parties receive their swap as if the requests had been executed with `executeRepay`. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S151",
+     "lines": [
+      768,
+      768
+     ],
+     "quote": "- **Freeze at release unwinds the swap.** If either leg owner is frozen when an escrow is released, `_release` refunds both legs to their owners and nobody is penalized. Both parties' swap is undone. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S152",
+     "lines": [
+      769,
+      769
+     ],
+     "quote": "- `filledAmount` **is not restored.** It stays unchanged after an unwind by `resolveExpired` or a freeze refund, so the unwound portion of the owner's order cannot be filled again. The `Filled` and `FeeApplied` events emitted at settle are not reversed. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S153",
+     "lines": [
+      770,
+      770
+     ],
+     "quote": "- **No fees on an unwind.** An unwind by `resolveExpired` charges no fees. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S154",
+     "lines": [
+      771,
+      771
+     ],
+     "quote": "- **A collateralized fill of 1 reverts.** Its collateral rounds up to the whole amount, leaving no debt, so `settle` reverts `ZeroDebt` and SOLVER must fill that order differently. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S155",
+     "lines": [
+      772,
+      772
+     ],
+     "quote": "- **Collateral rounds up per fill.** `divUp(amount, 100)` is applied to each pair separately, so an order split across n pairs can need up to n − 1 token units more collateral than 1% of its total. A settle that relies on exactly 1% reverts `InsufficientBalance`; only SOLVER's transaction fails, and SOLVER and the frontend account for the buffer. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S156",
+     "lines": [
+      773,
+      773
+     ],
+     "quote": "- `partiallyFillable` **constrains matching, not settlement.** It is checked at `settle` against the order's total across all its pairs in the batch. Each pair's escrow then resolves on its own, so an order matched against several counterparties can end up partly swapped when some escrows are released and others unwound. The owner receives the swap at or above their limit for the released portion and gets the rest back. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S157",
+     "lines": [
+      774,
+      774
+     ],
+     "quote": "- **Repayment does not depend on the counterparty's freeze status.** A collateralized owner must repay even if their counterparty is frozen. Freezes can be lifted before the escrow is released, and the freeze refund in `_release` applies only once both legs are paid. An owner who does not repay forfeits their collateral at resolution, even if a release would have refunded both legs. That loss is the non-repaying owner's own; this is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S158",
+     "lines": [
+      778,
+      778
+     ],
+     "quote": "- **Blocklisted or paused token (3.2).**",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S159",
+     "lines": [
+      779,
+      779
+     ],
+     "quote": "- A deposit from a blocklisted owner, or while the token is paused, reverts the whole `dispatch`/`facilitate` call it is in. In a SOLVER batch that is every action in the batch, until SOLVER resubmits without it. No funds move.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S160",
+     "lines": [
+      780,
+      780
+     ],
+     "quote": "- A withdrawal whose release on the destination chain reverts (recipient blocklisted, token paused, or that chain's Turnstile paused) has already burned the owner's hub balance. The message stays at CCIP until the cause is cleared and anyone executes it manually. For a hub-chain asset the release runs in the same transaction, so the whole withdrawal reverts and nothing is burned or consumed.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S161",
+     "lines": [
+      781,
+      781
+     ],
+     "quote": "- If the cause is never cleared, the owner's funds stay unreleased until the admin multisig re-credits them (ADMIN `forceTransferFrom` from the zero account, together with FAST_ADMIN `blockMessage`).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S162",
+     "lines": [
+      782,
+      782
+     ],
+     "quote": "- The loss of timing is the owner's alone. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S163",
+     "lines": [
+      783,
+      783
+     ],
+     "quote": "- **Same for any failed delivery.** Every cross-chain message whose execution reverts stays at CCIP for manual execution. Nothing is recorded on the destination and nothing is undone on the source. This applies to Deposit, Withdrawal and Generic messages: a paused Depot or Turnstile, a Generic `deadline` that passes in transit, a failing target call, or a frozen account. A Generic message past its `deadline` can never execute; it carries no funds, so its sender loses only that action and its bridge fee. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S164",
+     "lines": [
+      784,
+      784
+     ],
+     "quote": "- **Messages sent with** `noExecutionAddress` **are executed only manually.** CCIP verifies such a message but does not execute it; it waits until anyone manually executes it on the destination, paying that execution's gas. Whoever submits the action chooses this flag: the owner in `dispatch`, SOLVER in `facilitate`, and any executor of someone else's effective withdrawal request. The consequence is a delay of that one message until someone executes it, borne by the action's owner; no funds are lost, and a Generic message whose `deadline` passes while it waits is covered by the item above. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S165",
+     "lines": [
+      785,
+      785
+     ],
+     "quote": "- `blockMessage` **is permanent.** It is FAST_ADMIN and takes effect immediately, without the 48h ADMIN delay. It has no undo and acts only on the Turnstile it is called on. It can be called on hashes that have not been sent yet. A wrongly blocked message is lost to its user unless ADMIN compensates them with `forceTransferFrom`. This is intended (ADMIN and FAST_ADMIN are trusted).",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S166",
+     "lines": [
+      786,
+      786
+     ],
+     "quote": "- **Zero-amount withdrawals refund to the caller.** A withdrawal that executes for 0 sends no message and refunds that action's `bridgeFee` to `msg.sender`, which in a `facilitate` call is SOLVER. The request is still consumed. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S167",
+     "lines": [
+      787,
+      787
+     ],
+     "quote": "- **Overpaid bridge fees are lost.** The CCIP router keeps all of `msg.value`. The payer loses any amount above the quote. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S168",
+     "lines": [
+      788,
+      788
+     ],
+     "quote": "- **Low** `messageGas` **is the payer's problem.** A `messageGas` too low for destination execution makes the delivery revert at CCIP. It is recoverable by manual execution with more gas. Only the sender's action is delayed. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S169",
+     "lines": [
+      789,
+      789
+     ],
+     "quote": "- `dependsOn` **is local.** `dependsOn` checks only the `messageStatus` of the Turnstile where the dependent action is dispatched. For a cross-chain parent it proves the parent was *sent*, not executed on the destination. An action whose `dependsOn` is a hash that never becomes `Executed` there can never be dispatched; only that signer's action is lost. `dependsOn` is not intended for withdrawal requests: a withdrawal request whose `dependsOn` never becomes satisfiable keeps its reservation until the owner calls `cancelWithdrawal`. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S170",
+     "lines": [
+      790,
+      790
+     ],
+     "quote": "- `dependsOn` **is satisfied by any recorded hash.** A parent that moved nothing, or one the owner submitted themselves instead of SOLVER, still lets SOLVER collect a fee action that depends on it. The loss is at most that user's signed fee, which they agreed to pay. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S171",
+     "lines": [
+      791,
+      791
+     ],
+     "quote": "- **Short Generic calldata.** A Generic call whose `data` is shorter than the target function's ABI lets the appended 32-byte sender suffix fill the missing trailing argument. The caller could have passed that value explicitly, and `_senderAccountId()` still reads the real suffix. No other account is affected. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S172",
+     "lines": [
+      792,
+      792
+     ],
+     "quote": "- **Facilitation is local.** The facilitated flag applies only to actions executed on the chain where `facilitate` is called. A spoke `facilitate` is a gas relay, and its Generic messages arrive on the hub as unfacilitated. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S173",
+     "lines": [
+      793,
+      793
+     ],
+     "quote": "- **Swapped contracts kill old signatures.** Signatures and pre-approvals die when a contract is swapped: every EIP-712 domain includes `verifyingContract`, and `WithdrawalAction.conductor` must equal the executing `HubWarehouseConductor`. Users must re-sign after a swap. Their old orders and withdrawal actions can no longer execute. Because message salts are action hashes in the sending Turnstile's domain, a replacement Turnstile's messages never collide with its predecessor's at the destination. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S174",
+     "lines": [
+      794,
+      794
+     ],
+     "quote": "- **Signed actions cannot be cancelled onchain.** A signed `DepositAction`, `WithdrawalAction` or `GenericAction` stays executable until its `deadline` or until it executes; no contract function invalidates the signature. The signer's protection is the `deadline` they sign, plus whatever the action itself depends on (for example, revoking the token allowance a deposit needs, or cancelling an effective onchain request so it is consumed). A signer whose action SOLVER submits before its deadline is bound by the terms they signed; this is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S175",
+     "lines": [
+      795,
+      795
+     ],
+     "quote": "- **Deposit** `to` **is the user's choice.** A deposit's `toChainId`/`to` can name any account. Depositing to an account the depositor does not control loses only the depositor's funds. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S176",
+     "lines": [
+      799,
+      799
+     ],
+     "quote": "- **Freezes cover every chain.** A freeze is keyed by address and applies to that address's ledger accounts under every chainId. Spoke Turnstiles do not check it. A contract at the same address on another chain, possibly controlled by someone else, is frozen too, and its owner cannot move its ledger funds until it is unfrozen. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S177",
+     "lines": [
+      800,
+      800
+     ],
+     "quote": "- **Frozen addresses can still receive.** Their ledger balance cannot leave except through ADMIN `forceTransferFrom`. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S178",
+     "lines": [
+      801,
+      801
+     ],
+     "quote": "- **A frozen owner's request cannot be executed.** `executeTransfer`, `executeWithdrawal` and `executeRepay` revert at the Depot freeze check, so the reservation stays. The owner can still cancel a withdrawal or transfer request, because `release` has no freeze check. A frozen owner's repay request is consumed by `resolveExpired` after the deadline, leaving the leg unpaid. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S179",
+     "lines": [
+      802,
+      802
+     ],
+     "quote": "- **The executor of a withdrawal request picks its gas and execution mode.** Anyone executing an effective withdrawal chooses `messageGas`, `bridgeFee` and `noExecutionAddress` within the peer's bounds. Too little gas, or `noExecutionAddress` set, only delays that release until someone executes it manually at CCIP. The owner bears that delay and loses no funds. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S180",
+     "lines": [
+      803,
+      803
+     ],
+     "quote": "- **Frozen depositor.** If a deposit's sender is frozen when the message reaches the hub, `receiveDeposit` mints the full amount to the sender's own account instead of `to`, and pays no facilitation fee. The intended recipient and the fee receiver receive nothing. This is intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S181",
+     "lines": [
+      807,
+      807
+     ],
+     "quote": "**Delayed settlement — a pause spanning an escrow deadline forfeits collateral**",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S182",
+     "lines": [
+      809,
+      809
+     ],
+     "quote": "- **Root cause.** `escrowDeadline` is wall-clock time, and `Depot.advanceEpoch` and time both keep running during a pause.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S183",
+     "lines": [
+      810,
+      810
+     ],
+     "quote": "- While the Depot is paused, `requestRepay` reverts (`Depot.reserve` is `whenNotPaused`), and so do `executeRepay` and `resolveExpired` (`Depot.release` and `Depot.transferFrom` are `whenNotPaused`).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S184",
+     "lines": [
+      811,
+      811
+     ],
+     "quote": "- While the hub Turnstile is paused, or the owner's spoke Turnstile is paused, a spoke-owned account cannot deliver `requestRepay` through a Generic message.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S185",
+     "lines": [
+      812,
+      812
+     ],
+     "quote": "- If the pause lasts past `escrowDeadline` and the owner has no repay request by then, `requestRepay` reverts `SettlementPeriodOver` after unpause, as does a facilitated `executeRepay` with no request. `resolveExpired` then sends the collateralized leg's collateral to `PENALTY_RECIPIENT_ACCOUNT_ID`. A repay request made before the pause is still executed or settled after unpause, so it is not affected.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S186",
+     "lines": [
+      813,
+      813
+     ],
+     "quote": "- **Reach.** Every open escrow with a collateralized leg that has no repay request and whose deadline falls inside a pause of the Depot, of the hub Turnstile (spoke-owned owners), or of the owner's spoke Turnstile.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S187",
+     "lines": [
+      814,
+      814
+     ],
+     "quote": "- **Consequence.** The collateralized owner loses up to their collateral, 1% of the leg amount (`divUp(amount, 100)`) per escrow. The counterparty is refunded in full. No other user or the protocol loses funds.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/script/base/TransitDeployLib.sol",
+   "statements": [
+    {
+     "id": "S188",
+     "lines": [
+      422,
+      422
+     ],
+     "quote": "@notice Reverts on a zero value, which the configs use as a placeholder. minimum_message_gas may be zero.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/conductor/Conductor.sol",
+   "statements": [
+    {
+     "id": "S189",
+     "lines": [
+      36,
+      37
+     ],
+     "quote": "@dev True only when called by the Turnstile for an action a trusted facilitator submitted with the user's signature.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/conductor/DelayedSettlementSwapConductor.sol",
+   "statements": [
+    {
+     "id": "S190",
+     "lines": [
+      130,
+      130
+     ],
+     "quote": "Skip closed or nonexistent escrows instead of reverting, so one front-run id can't revert a whole batch",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S191",
+     "lines": [
+      389,
+      390
+     ],
+     "quote": "If either party is frozen by now, reclaim both legs and undo the transaction. By now in _release, all funds will have been repaid so nobody will be penalized",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/conductor/HubWarehouseConductor.sol",
+   "statements": [
+    {
+     "id": "S192",
+     "lines": [
+      70,
+      72
+     ],
+     "quote": "A frozen sender must not move funds out by depositing to another account, so its deposit stays whole in its own frozen account, where it cannot move and may be seized with Depot.forceTransferFrom. No fee is paid from frozen funds.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/conductor/RequestConductor.sol",
+   "statements": [
+    {
+     "id": "S193",
+     "lines": [
+      9,
+      17
+     ],
+     "quote": "@title RequestConductor @notice Base for conductors whose user actions (withdrawals, transfers, repays) must be requested one epoch before they execute. A request reserves the funds in the Depot so they cannot be spent elsewhere; once the epoch arrives anyone may execute it, which releases the reservation and consumes the request. @dev The delay keeps user-initiated outflows from invalidating a solver batch already in flight. A facilitated owner may skip the request and execute immediately, as the facilitator is trusted to coordinate with solvers. @custom:security-contact security@paxoslabs.com",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S194",
+     "lines": [
+      69,
+      70
+     ],
+     "quote": "A facilitated owner with no prior request may execute immediately: the facilitator is trusted not to pull funds out from under an in-flight batch. Anyone else must wait for the request to become effective.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/depot/Depot.sol",
+   "statements": [
+    {
+     "id": "S195",
+     "lines": [
+      95,
+      98
+     ],
+     "quote": "Linear search is O(deltas * uniqueAssets), but it only touches memory, which is far cheaper than the storage reads and writes each delta already makes, so sorting or binary search would barely move the needle especially as asset counts will not be extreeme. loop through assetIds and find the index of this deltas asset or insert it",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S196",
+     "lines": [
+      239,
+      240
+     ],
+     "quote": "@dev Moves a balance with no checks. A zero `fromAccountId` mints and a zero `toAccountId` burns, mirroring ERC20 `_update`. Callers enforce all validation.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/helpers/TransitAddressLib.sol",
+   "statements": [
+    {
+     "id": "S197",
+     "lines": [
+      4,
+      12
+     ],
+     "quote": "@title TransitAddressLib @notice Encodes an address on a chain as a bytes28 transit address: the uint64 chainId in the top 8 bytes and the address in the bottom 20. Neutral encoding used for both account ids and asset ids throughout Transit. @dev 28 rather than 32 bytes leaves 4 bytes of a word free for metadata, e.g. Conductor packs an account and 4 bytes of flags into one 32-byte calldata suffix. bytes28(0) is reserved by the Depot as the mint/burn sentinel and is never valid. @custom:security-contact security@paxoslabs.com",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IConductor.sol",
+   "statements": [
+    {
+     "id": "S198",
+     "lines": [
+      16,
+      17
+     ],
+     "quote": "@notice The Turnstile whose appended sender suffix is trusted. @return Turnstile address.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IDepot.sol",
+   "statements": [
+    {
+     "id": "S199",
+     "lines": [
+      154,
+      159
+     ],
+     "quote": "@notice Transfer an asset between 2 accounts. This does not use an approval system so is not available for anyone but access gated modules to use. The function will not allow transferring of reserved funds. @param fromAccountId Account debited. @param toAccountId Account credited. @param assetId Asset moved. @param amount Amount moved.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S200",
+     "lines": [
+      170,
+      174
+     ],
+     "quote": "@notice Credits a new balance, e.g. on deposit, backed by tokens held in the asset's chain VAULT. @dev Frozen recipients may still receive; freeze only restricts outflows. @param toAccountId Account credited. @param assetId Asset minted. @param amount Amount minted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IHubWarehouseConductor.sol",
+   "statements": [
+    {
+     "id": "S201",
+     "lines": [
+      38,
+      50
+     ],
+     "quote": "@notice Credit a deposit received by the Turnstile. Mints to the recipient, then transfers the facilitation fee from the recipient to the fee receiver. A frozen sender's deposit is minted whole to its own account, with no fee. @dev Must never be in the Turnstile's genericMessageWhitelist: generic calls also arrive from the Turnstile and pass `restricted`, so anyone could mint unbacked balance. Only a Deposit message, sent after custody, may call it. @param sourceChainId Chain the deposit was made on. @param asset Address of the deposited asset on the source chain. @param amount Amount deposited. @param fromAccountId Depositing account. @param toAccountId Recipient account. @param facilitationFee Part of amount minted to feeReceiverAccountId instead of the recipient; 0 for none. @param feeReceiverAccountId Facilitation fee receiver account.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S202",
+     "lines": [
+      62,
+      68
+     ],
+     "quote": "@notice Execute an effective withdrawal request, burning up to the executable amount. Called by the Turnstile. The action must be bound to this conductor. @dev Must never be in the Turnstile's genericMessageWhitelist: generic calls also arrive from the Turnstile and pass `restricted`, but only a Withdrawal dispatch sends the release message for the returned amount. A generic call would burn the owner's balance with no payout, and anyone could do it to any effective request. @param action Withdrawal action. @return amount Amount burned; 0 if expired or unfillable.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/interfaces/IMessagingAdapter.sol",
+   "statements": [
+    {
+     "id": "S203",
+     "lines": [
+      97,
+      97
+     ],
+     "quote": "@notice Messages from the chain are not allowed.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/interfaces/ITurnstile.sol",
+   "statements": [
+    {
+     "id": "S204",
+     "lines": [
+      236,
+      237
+     ],
+     "quote": "@notice A contract holding a VAULT allowance for this Turnstile cannot be a generic message target. @param target Call target.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S205",
+     "lines": [
+      245,
+      246
+     ],
+     "quote": "@notice transferFrom cannot be a generic message target, as it could spend allowances users gave this Turnstile. @param target Call target.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S206",
+     "lines": [
+      326,
+      332
+     ],
+     "quote": "@notice Set the routability of an address-selector combination by generic messages. @dev Routable targets must use the `Conductor` meta-transaction implementation in order to properly attribute a message to its sender. Allowing reverts for targets holding a VAULT allowance for this Turnstile and for any selector the authority restricts to the TURNSTILE role. @param target Call target. @param selectors Call function selectors. @param allowed Whether calldata is whitelisted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/messaging/CCIPMessagingAdapter.sol",
+   "statements": [
+    {
+     "id": "S207",
+     "lines": [
+      20,
+      21
+     ],
+     "quote": "@notice FinalityCodec-encoded finality accepted on messages from every chain: all flags (high 16 bits) and any block depth from 1 (low 16 bits). CCIP accepts full finality regardless.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S208",
+     "lines": [
+      43,
+      44
+     ],
+     "quote": "@dev Returns ALLOWED_FINALITY, which accepts every finality mode. Each sender picks its finality with setRequestedFinality, so finality is configured on the sending side only.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/messaging/MessagingAdapter.sol",
+   "statements": [
+    {
+     "id": "S209",
+     "lines": [
+      33,
+      35
+     ],
+     "quote": "@notice Accepts ETH so a bridge that refunds fee overpayment to its caller cannot make sends revert. Received ETH is not forwarded by later sends (each forwards only its own msg.value); an admin recovers it with withdrawETH.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/src/turnstile/Turnstile.sol",
+   "statements": [
+    {
+     "id": "S210",
+     "lines": [
+      21,
+      31
+     ],
+     "quote": "@title Turnstile @notice The single entrypoint for Transit on each chain. Users dispatch actions (deposit, withdrawal, generic call) directly or through a facilitator with signatures. It takes deposits into the chain's VAULT, releases withdrawals from it, and routes messages: same-chain messages execute locally, cross-chain ones go through the MessagingAdapter. @dev Inbound messages are replay-protected by hash. A failed message reverts: same-chain it reverts its action, cross-chain it reverts the delivery for a bridge retry. Calls into conductors carry the sender and facilitated flag as a calldata suffix (see _buildTurnstileCallData). The VAULT approves this contract, so the generic message whitelist must never include token contracts. @custom:security-contact security@paxoslabs.com",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S211",
+     "lines": [
+      52,
+      55
+     ],
+     "quote": "NOTE: messagingAdapter is not set here because MessagingAdapter takes this Turnstile as its immutable LOCAL_TURNSTILE, making constructor wiring circular. We could instead check !=0 on every call as was done before but this only provides a more convinient error. And the window between deploy and setting still reverts.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S212",
+     "lines": [
+      277,
+      279
+     ],
+     "quote": "facilitated: a trusted facilitator submits actions signed by users. Each action's actor is then the signature's signer rather than msg.sender, and downstream conductors may grant it privileges (e.g. skipping the one epoch request delay). Unfacilitated actions carry no signatures.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S213",
+     "lines": [
+      320,
+      326
+     ],
+     "quote": "Only a withdrawal returns an empty body: executeWithdrawal returned 0 because the action expired, or the owner's free balance was 0 or short of a non-partially-fillable amount. By now executeWithdrawal has already consumed the request and released its reservation, and that must stand. Reverting would roll it back, and an expired request could then never be consumed, leaving its reservation (which only _consume releases) reserving the owner's funds forever. It would also revert every other action in the batch. With no message sent, this action's bridgeFee was not spent; it is refunded to whoever paid it.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S214",
+     "lines": [
+      541,
+      541
+     ],
+     "quote": "The chainId comes from the bridge, not the message, so a spoke cannot spoof another chain's accounts.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S215",
+     "lines": [
+      556,
+      557
+     ],
+     "quote": "@dev Applies an EIP-2612 permit for this Turnstile. If the permit fails (e.g. front-run), succeeds as long as the existing allowance covers the amount.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S216",
+     "lines": [
+      580,
+      582
+     ],
+     "quote": "@dev Whether target reports a nonzero allowance(VAULT, this). Only allowances are covered, as this Turnstile holds no token balance. A failed call or short return counts as no allowance (target is not an ERC20). Only 32 bytes of return data are copied, so a large return cannot waste gas.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/OVERVIEW.md",
+   "statements": [
+    {
+     "id": "S217",
+     "lines": [
+      20,
+      20
+     ],
+     "quote": "| **Attester Model** | Quorum-based validation | Single attester signature |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S218",
+     "lines": [
+      215,
+      215
+     ],
+     "quote": "- ❌ Tighter coupling between business logic and validation",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S219",
+     "lines": [
+      216,
+      216
+     ],
+     "quote": "- ❌ Requires modifying function signatures",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S220",
+     "lines": [
+      276,
+      276
+     ],
+     "quote": "- ✅ Validation logic can be upgraded independently",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S221",
+     "lines": [
+      277,
+      277
+     ],
+     "quote": "- ✅ Business contract doesn't need to inherit PredicateClient",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S222",
+     "lines": [
+      280,
+      280
+     ],
+     "quote": "- ❌ Additional gas cost for proxy deployment and calls",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S223",
+     "lines": [
+      282,
+      282
+     ],
+     "quote": "- ❌ Requires proxy management",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S224",
+     "lines": [
+      288,
+      288
+     ],
+     "quote": "**Status**: ❌ **Not Yet Implemented** (documented in README but code doesn't exist)",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S225",
+     "lines": [
+      292,
+      292
+     ],
+     "quote": "This pattern was planned to use an external validation contract with a modifier-based approach, but is not currently available in the codebase.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S226",
+     "lines": [
+      314,
+      314
+     ],
+     "quote": "**Note**: Despite the name \"Task\", this struct represents a **statement of intent** rather than an asynchronous task. It should be renamed to `Statement` for semantic clarity.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S227",
+     "lines": [
+      363,
+      363
+     ],
+     "quote": "**Issue**: The codebase uses \"Task\" terminology, but the struct represents a \"Statement\" (a claim about intent, not an asynchronous task).",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S228",
+     "lines": [
+      366,
+      366
+     ],
+     "quote": "- `struct Task` → `struct Statement`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S229",
+     "lines": [
+      367,
+      367
+     ],
+     "quote": "- `TaskValidated` event → `StatementValidated`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S230",
+     "lines": [
+      368,
+      368
+     ],
+     "quote": "- `spentTaskIDs` → `spentStatementUUIDs` or `usedStatementIDs`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S231",
+     "lines": [
+      369,
+      369
+     ],
+     "quote": "- `hashTaskWithExpiry` → `hashStatementWithExpiry`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S232",
+     "lines": [
+      370,
+      370
+     ],
+     "quote": "- `hashTaskSafe` → `hashStatementSafe`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S233",
+     "lines": [
+      371,
+      371
+     ],
+     "quote": "- `validateAttestation(Task ...)` → `validateAttestation(Statement ...)`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S234",
+     "lines": [
+      375,
+      375
+     ],
+     "quote": "**Issue**: README.md describes a wrapper pattern (`src/examples/wrapper/`) that doesn't exist in the codebase.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S235",
+     "lines": [
+      377,
+      377
+     ],
+     "quote": "**Fix**: Either implement the pattern or update documentation to mark it as \"planned/not yet available\".",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S236",
+     "lines": [
+      381,
+      381
+     ],
+     "quote": "**Issue**: `PredicateProtected.sol` line 8 has a comment: `// note: this should be namespaced storage in a real impl`",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S237",
+     "lines": [
+      383,
+      383
+     ],
+     "quote": "**Fix**: Implement ERC-7201 namespaced storage pattern (similar to PredicateClient).",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S238",
+     "lines": [
+      411,
+      411
+     ],
+     "quote": "- ✅ Unregistered attester rejection",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/PLAN.md",
+   "statements": [
+    {
+     "id": "S239",
+     "lines": [
+      17,
+      17
+     ],
+     "quote": "| 6. Deployment scripts | ⏸️ **TODO** | - |",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S240",
+     "lines": [
+      60,
+      63
+     ],
+     "quote": "**What**: Marked wrapper pattern as \"DEPRECATED IN V2\"\n**Why**: Pattern not supported in v2; README documented non-existent code\n**Files**: `src/examples/README.md`\n**Key Changes**:",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S241",
+     "lines": [
+      64,
+      64
+     ],
+     "quote": "- Added ⚠️ \"DEPRECATED IN V2\" warning",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S242",
+     "lines": [
+      65,
+      65
+     ],
+     "quote": "- Explained why deprecated (complexity, gas costs, unnecessary)",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S243",
+     "lines": [
+      66,
+      66
+     ],
+     "quote": "- Updated recommendations to use Inheritance or Proxy patterns",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S244",
+     "lines": [
+      67,
+      67
+     ],
+     "quote": "- Added migration guidance for v1 wrapper users",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S245",
+     "lines": [
+      69,
+      69
+     ],
+     "quote": "**Result**: Clear deprecation notice | Commit: `5bb91fcb`",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S246",
+     "lines": [
+      87,
+      90
+     ],
+     "quote": "**What**: Renamed setPolicy/getPolicy to setPolicyID/getPolicyID throughout\n**Why**: Clarifies it's an identifier (typically \"x-{hash[:16]}\") not the full policy\n**Files**: All interfaces, implementations, examples, and tests\n**Documentation**: Added format examples in NatSpec",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S247",
+     "lines": [
+      116,
+      117
+     ],
+     "quote": "**What**: Create deployment scripts for PredicateRegistry\n**Why**: Need reproducible deployment process for mainnet and testnets",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S248",
+     "lines": [
+      161,
+      161
+     ],
+     "quote": "---",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S249",
+     "lines": [
+      172,
+      172
+     ],
+     "quote": "- ❌ `TransactionAuthorized` - Removed (redundant with `StatementValidated` from PredicateRegistry)",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S250",
+     "lines": [
+      209,
+      209
+     ],
+     "quote": "---",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S251",
+     "lines": [
+      289,
+      289
+     ],
+     "quote": "3. ~~**Policy Format**~~: ✅ **RESOLVED** - We use `policyID` (can be any string, typically \"x-{hash(policy)[:16]}\")",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S252",
+     "lines": [
+      294,
+      294
+     ],
+     "quote": "8. ~~**Wrapper Pattern**~~: ✅ **RESOLVED** - Deprecated in v2, docs updated accordingly",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+   "statements": [
+    {
+     "id": "S253",
+     "lines": [
+      39,
+      39
+     ],
+     "quote": "As soon as a developer touches OpenZeppelin contracts, they will modify something, leaving them in an un-audited state. We do not recommend developers deploy any unaudited code to the Blockchain if it will handle money, information or other things of value.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S254",
+     "lines": [
+      74,
+      74
+     ],
+     "quote": "Note that it may be impossible to use either one in all situations. For example, SafeMath functions pretty much have to throw upon failure, but ERC20 specifies returning booleans. Therefore we make no particular recommendations, but simply point out inconsistencies to consider.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S255",
+     "lines": [
+      79,
+      79
+     ],
+     "quote": "CrowdsaleToken.sol has no provision for withdrawing the raised ether. We *strongly* recommend a standard `withdraw` function be added. There is no scenario in which someone should deploy this contract as is, whether for testing or live.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S256",
+     "lines": [
+      93,
+      93
+     ],
+     "quote": "1. Once a call has been confirmed and `execute`d it appears that it can be re-executed. This is not good.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S257",
+     "lines": [
+      97,
+      97
+     ],
+     "quote": "We do not recommend using the MultisigWallet until these issues are fixed.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S258",
+     "lines": [
+      102,
+      102
+     ],
+     "quote": "PullPayment.sol needs some work. It has no explicit provision for cancelling a payment. This would be desirable in a number of scenarios; consider a payee losing their wallet, or giving a griefing address, or just an address that requires more than the default gas offered by `send`.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S259",
+     "lines": [
+      108,
+      108
+     ],
+     "quote": "It would be nice to see how many payments are pending. This would imply a bit of a rewrite; we recommend this contract get some design time, and that developers don't rely on it in its current state.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S260",
+     "lines": [
+      114,
+      114
+     ],
+     "quote": "The confirmation and revocation code needs to be looked over with a very careful eye imagining extraordinarily bad behavior by shared owners before this contract can be called safe.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S261",
+     "lines": [
+      124,
+      124
+     ],
+     "quote": "Very simple, allows owner to call selfdestruct, sending funds to owner. No issues. However, note that `selfdestruct` should typically not be used; it is common that a developer may want to access data in a former contract, and they may not understand that `selfdestruct` limits access to the contract. We recommend better documentation about this dynamic, and an alternate function name for `kill` like `completelyDestroy` while `kill` would perhaps merely send funds to the owner.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S262",
+     "lines": [
+      134,
+      134
+     ],
+     "quote": "We like these pauses! Note that these allow significant griefing potential by owners, and that this might not be obvious to participants in smart contracts using the OpenZeppelin framework. We would recommend that additional sample logic be added to for instance the TokenContract showing safer use of the pause and resume functions. In particular, we would recommend a timelock after which anyone could unpause the contract.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S263",
+     "lines": [
+      156,
+      156
+     ],
+     "quote": "Allows owner to set a public string of contract information. No issues.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S264",
+     "lines": [
+      174,
+      174
+     ],
+     "quote": "Beware reordering. If `propose` allows the user to choose a bytes string for their proposal, bad things(TM) will happen as currently written.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S265",
+     "lines": [
+      179,
+      179
+     ],
+     "quote": "Just an interface. Note it allows changing an owner address, but not changing the number of owners. This is somewhat limiting but also simplifies implementation.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S266",
+     "lines": [
+      185,
+      185
+     ],
+     "quote": "Safe from reentrance attack since ether send is at the end, plus it uses `.send()` rather than `.call.value()`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S267",
+     "lines": [
+      200,
+      200
+     ],
+     "quote": "Standard ERC20 interface only.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S268",
+     "lines": [
+      206,
+      206
+     ],
+     "quote": "This is not fixable while adhering to the current full ERC20 standard, though it would be possible to add a \"secureApprove\" function. The impact isn't extreme since at least you can only be attacked by addresses you approved. Also, users could mitigate this by always setting spending limits to zero and checking for spends, before setting the new limit.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S269",
+     "lines": [
+      223,
+      223
+     ],
+     "quote": "Transfer() and transferFrom() use SafeMath functions, which will cause them to throw instead of returning false. Not a security issue but departs from standard.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S270",
+     "lines": [
+      249,
+      249
+     ],
+     "quote": "Avoids potential race condition by having each researcher deploy a separate contract for attack; if a research manages to break his associated contract, other researchers can't immediately claim the reward, they have to reproduce the attack in their own contracts.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S271",
+     "lines": [
+      255,
+      255
+     ],
+     "quote": "The modifier `limitedDaily` calls `underLimit`, which both checks that the spend is below the daily limit, and adds the input value to the daily spend. This is fine if all functions throw upon failure. However, not all OpenZeppelin functions do this; there are functions that returns false, and modifiers that wrap the function body in `if (bool) {_;}`. In these cases, `_value` will be added to `spentToday`, but ether may not actually be sent because other preconditions were not met. (However in the OpenZeppelin multisig this is not a problem.)",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S272",
+     "lines": [
+      272,
+      273
+     ],
+     "quote": "Line 45:\nThis call to underLimit will reduce the daily limit, and then either throw or return 0. So in this case there's no danger that the limit will be reduced without the operation going through.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S273",
+     "lines": [
+      275,
+      276
+     ],
+     "quote": "Line 65:\nShareable's onlyManyOwners will take the user's confirmation, and execute the function body if and only if enough users have confirmed. Whole thing throws if the send fails, which will roll back the confirmation. Confirm returns false if not enough have confirmed yet, true if the whole thing succeeds, and throws only in the exceptional circumstance that the designated transaction unexpectedly fails. Elegant design.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S274",
+     "lines": [
+      281,
+      282
+     ],
+     "quote": "Line 92:\nA bit odd to split `clearPending()` between this contract and Shareable. However this does allow contracts inheriting from Shareable to use custom structs for pending transactions.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S275",
+     "lines": [
+      291,
+      291
+     ],
+     "quote": "Aside from that small caveat, these are fine.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2017-03.md",
+   "statements": [
+    {
+     "id": "S276",
+     "lines": [
+      39,
+      39
+     ],
+     "quote": "As soon as a developer touches OpenZeppelin contracts, they will modify something, leaving them in an un-audited state. We do not recommend developers deploy any unaudited code to the Blockchain if it will handle money, information or other things of value.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S277",
+     "lines": [
+      74,
+      74
+     ],
+     "quote": "Note that it may be impossible to use either one in all situations. For example, SafeMath functions pretty much have to throw upon failure, but ERC20 specifies returning booleans. Therefore we make no particular recommendations, but simply point out inconsistencies to consider.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S278",
+     "lines": [
+      79,
+      79
+     ],
+     "quote": "CrowdsaleToken.sol has no provision for withdrawing the raised ether. We *strongly* recommend a standard `withdraw` function be added. There is no scenario in which someone should deploy this contract as is, whether for testing or live.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S279",
+     "lines": [
+      93,
+      93
+     ],
+     "quote": "1. Once a call has been confirmed and `execute`d it appears that it can be re-executed. This is not good.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S280",
+     "lines": [
+      97,
+      97
+     ],
+     "quote": "We do not recommend using the MultisigWallet until these issues are fixed.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S281",
+     "lines": [
+      102,
+      102
+     ],
+     "quote": "PullPayment.sol needs some work. It has no explicit provision for cancelling a payment. This would be desirable in a number of scenarios; consider a payee losing their wallet, or giving a griefing address, or just an address that requires more than the default gas offered by `send`.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S282",
+     "lines": [
+      108,
+      108
+     ],
+     "quote": "It would be nice to see how many payments are pending. This would imply a bit of a rewrite; we recommend this contract get some design time, and that developers don't rely on it in its current state.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S283",
+     "lines": [
+      114,
+      114
+     ],
+     "quote": "The confirmation and revocation code needs to be looked over with a very careful eye imagining extraordinarily bad behavior by shared owners before this contract can be called safe.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S284",
+     "lines": [
+      124,
+      124
+     ],
+     "quote": "Very simple, allows owner to call selfdestruct, sending funds to owner. No issues. However, note that `selfdestruct` should typically not be used; it is common that a developer may want to access data in a former contract, and they may not understand that `selfdestruct` limits access to the contract. We recommend better documentation about this dynamic, and an alternate function name for `kill` like `completelyDestroy` while `kill` would perhaps merely send funds to the owner.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S285",
+     "lines": [
+      156,
+      156
+     ],
+     "quote": "Allows owner to set a public string of contract information. No issues.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S286",
+     "lines": [
+      179,
+      179
+     ],
+     "quote": "Just an interface. Note it allows changing an owner address, but not changing the number of owners. This is somewhat limiting but also simplifies implementation.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S287",
+     "lines": [
+      200,
+      200
+     ],
+     "quote": "Standard ERC20 interface only.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S288",
+     "lines": [
+      206,
+      206
+     ],
+     "quote": "This is not fixable while adhering to the current full ERC20 standard, though it would be possible to add a \"secureApprove\" function. The impact isn't extreme since at least you can only be attacked by addresses you approved. Also, users could mitigate this by always setting spending limits to zero and checking for spends, before setting the new limit.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S289",
+     "lines": [
+      223,
+      223
+     ],
+     "quote": "Transfer() and transferFrom() use SafeMath functions, which will cause them to throw instead of returning false. Not a security issue but departs from standard.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S290",
+     "lines": [
+      255,
+      255
+     ],
+     "quote": "The modifier `limitedDaily` calls `underLimit`, which both checks that the spend is below the daily limit, and adds the input value to the daily spend. This is fine if all functions throw upon failure. However, not all OpenZeppelin functions do this; there are functions that returns false, and modifiers that wrap the function body in `if (bool) {_;}`. In these cases, `_value` will be added to `spentToday`, but ether may not actually be sent because other preconditions were not met. (However in the OpenZeppelin multisig this is not a problem.)",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S291",
+     "lines": [
+      272,
+      273
+     ],
+     "quote": "Line 45:\nThis call to underLimit will reduce the daily limit, and then either throw or return 0. So in this case there's no danger that the limit will be reduced without the operation going through.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S292",
+     "lines": [
+      275,
+      276
+     ],
+     "quote": "Line 65:\nShareable's onlyManyOwners will take the user's confirmation, and execute the function body if and only if enough users have confirmed. Whole thing throws if the send fails, which will roll back the confirmation. Confirm returns false if not enough have confirmed yet, true if the whole thing succeeds, and throws only in the exceptional circumstance that the designated transaction unexpectedly fails. Elegant design.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S293",
+     "lines": [
+      281,
+      282
+     ],
+     "quote": "Line 92:\nA bit odd to split `clearPending()` between this contract and Shareable. However this does allow contracts inheriting from Shareable to use custom structs for pending transactions.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S294",
+     "lines": [
+      291,
+      291
+     ],
+     "quote": "Aside from that small caveat, these are fine.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "path": "paxoslabs__transit-terminal-contracts/lib/predicate-contracts/src/examples/README.md",
+   "statements": [
+    {
+     "id": "S295",
+     "lines": [
+      47,
+      47
+     ],
+     "quote": "- More complex architecture",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S296",
+     "lines": [
+      51,
+      51
+     ],
+     "quote": "⚠️ **Status: DEPRECATED IN V2**",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S297",
+     "lines": [
+      53,
+      53
+     ],
+     "quote": "**Location:** `src/examples/wrapper/` (not available)",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S298",
+     "lines": [
+      55,
+      55
+     ],
+     "quote": "The Wrapper pattern is **not supported in v2**. This pattern was explored in earlier versions but has been deprecated in favor of the simpler and more efficient Inheritance and Proxy patterns.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S299",
+     "lines": [
+      58,
+      58
+     ],
+     "quote": "- Added unnecessary complexity with external contract calls",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S300",
+     "lines": [
+      59,
+      59
+     ],
+     "quote": "- Higher gas costs compared to Inheritance pattern",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S301",
+     "lines": [
+      60,
+      60
+     ],
+     "quote": "- Maintenance overhead not justified by benefits",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S302",
+     "lines": [
+      61,
+      61
+     ],
+     "quote": "- Inheritance and Proxy patterns cover all practical use cases",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S303",
+     "lines": [
+      64,
+      64
+     ],
+     "quote": "- **Inheritance Pattern** - For direct integration with minimal gas overhead",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S304",
+     "lines": [
+      65,
+      65
+     ],
+     "quote": "- **Proxy Pattern** - For separation of concerns and upgradeability",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S305",
+     "lines": [
+      67,
+      67
+     ],
+     "quote": "**Note:** The Wrapper pattern will not be implemented in v2. Please use the **Inheritance Pattern** (recommended for most cases) or **Proxy Pattern** (for separation of concerns).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S306",
+     "lines": [
+      92,
+      92
+     ],
+     "quote": "- May be harder to upgrade validation logic",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S307",
+     "lines": [
+      96,
+      96
+     ],
+     "quote": "- **Use the Inheritance pattern** when you need direct control over the validation process and want to minimize contract dependencies. This is the **recommended approach** for most use cases.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "S308",
+     "lines": [
+      98,
+      98
+     ],
+     "quote": "- ~~**Wrapper pattern**~~ - **Deprecated in v2**. Use Inheritance or Proxy patterns instead.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
